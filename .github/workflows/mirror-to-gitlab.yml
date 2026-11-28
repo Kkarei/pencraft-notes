@@ -15,5 +15,5 @@ jobs:
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
-          git push --force https://oauth2:${GITLAB_TOKEN}@://gitlab.com/Kkarei/pencraft-notes.git refs/remotes/origin/*:refs/heads/*
-          git push --force --tags https://oauth2:${GITLAB_TOKEN}@://gitlab.com/Kkarei/pencraft-notes.git
+          git push --force https://oauth2:${GITLAB_TOKEN}@gitlab.com/Kkarei/pencraft-notes.git refs/remotes/origin/*:refs/heads/*
+          git push --force --tags https://oauth2:${GITLAB_TOKEN}@gitlab.com/Kkarei/pencraft-notes.git
