@@ -1,8 +1,8 @@
 # QA report — tests, defects, performance
 
-**Method:** 169 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
+**Method:** 184 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
 (TypeScript `checkJs`, load-order / DOM-id / manifest lints), a CPU-profiled benchmark at 500 / 2 000 / 5 000 notes,
-and an original-vs-new behavioural diff. Result: **169 / 169 passing**; original-vs-new UI parity: identical on all
+and an original-vs-new behavioural diff. Result: **184 / 184 passing**; original-vs-new UI parity: identical on all
 20 compared steps.
 
 ## Defects found and fixed
@@ -67,3 +67,10 @@ that needs one IndexedDB record per note — a storage-format migration, deliber
 5. Escape closes Todo/MAP/Money panels but not Backup/Stats/Settings; the Vault password field is not inside a `<form>`
    (browser warning); `nextListPrefix` repeats `z.` after `z` in alphabetic lists.
 6. Not verified here: real Google OAuth/Drive, real Supabase + RLS policies, PDF/DOCX import, drag-and-drop, other browsers.
+
+## Addendum — folder import
+Importing a zip used to flatten everything: only `.md` entries were kept and each was filed into one folder, ignoring the
+path. `importTree()` now rebuilds the directory hierarchy (any depth) for **zips**, a **folder chosen with the new
+“Import a folder…” button**, and a **folder dropped onto the import dialog**. Hidden/system entries and non-Markdown files
+are skipped (and counted in the toast); existing folders with the same name under the same parent are reused (case-insensitive),
+Vault folders are never merged into; imports land inside the folder you are viewing. 15 tests cover it.

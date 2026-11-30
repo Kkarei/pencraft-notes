@@ -87,8 +87,18 @@ dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.class
 dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
 dropZone.addEventListener('drop', e => {
   e.preventDefault(); dropZone.classList.remove('over');
+  /* A dropped folder shows up as a directory entry — import the whole tree (entries must be read synchronously here) */
+  const entries = Array.from(e.dataTransfer.items || []).map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+  if (entries.some(en => en.isDirectory)) { $('impModal').classList.remove('open'); importDroppedEntries(entries); return; }
   const f = e.dataTransfer.files[0];
   if (f) { $('impModal').classList.remove('open'); importFile(f); }
+});
+const folderInp = $('folderInp');
+$('btnPickFolder').addEventListener('click', () => folderInp.click());
+folderInp.addEventListener('change', e => {
+  const fs = e.target.files;
+  if (fs && fs.length) { $('impModal').classList.remove('open'); importFolderFiles(fs); }
+  folderInp.value = '';
 });
 fileInp.addEventListener('change', e => {
   const f = e.target.files[0];

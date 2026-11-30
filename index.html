@@ -1061,8 +1061,8 @@
 <!-- ── Import Modal ── -->
 <div class="overlay" id="impModal">
   <div class="modal">
-    <div class="modal-title">Import note</div>
-    <div class="modal-desc">Drop a file or click the zone below. Supported formats: Markdown, Plain Text, PDF, Word (.docx), or a .zip of Markdown notes for bulk import.</div>
+    <div class="modal-title">Import notes</div>
+    <div class="modal-desc">Drop a file or click the zone below. Supported formats: Markdown, Plain Text, PDF, Word (.docx). To import many notes at once, use a <strong>.zip</strong> or a whole <strong>folder</strong> of Markdown files — subfolders are recreated as folders in the app.</div>
     <div class="drop-zone" id="dropZone">
       <div class="drop-ico">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1074,6 +1074,8 @@
       <small>Supports .md · .txt · .pdf · .docx · .doc · .zip (bulk)</small>
     </div>
     <input type="file" id="fileInp" accept=".md,.txt,.pdf,.doc,.docx,.zip" style="display:none">
+    <button class="btn-sec" id="btnPickFolder" style="margin-top:10px;width:100%">Import a folder…</button>
+    <input type="file" id="folderInp" webkitdirectory multiple style="display:none">
     <div class="modal-foot">
       <button class="btn-sec" id="cancelImp">Cancel</button>
     </div>

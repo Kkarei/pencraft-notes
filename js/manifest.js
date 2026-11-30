@@ -7,7 +7,7 @@
  * CSS order must match the <link> order in index.html (checked by tools/check-manifest.js).
  * ═══════════════════════════════════════════════════════════════════════════════════════════ */
 self.PENCRAFT_MANIFEST = {
-  version: '2026-11-30.1',
+  version: '2026-11-30.2',
   storageGate: 'js/storage/idb-storage.js',   // after this file runs, boot.js awaits `idbStorageReady`
   css: [
     'css/01-foundation.css',
