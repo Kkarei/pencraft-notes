@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>on369</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>on369</h1>
+  <p id="page" class="page"></p>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <div class="row">
+    <button id="add" class="primary" type="button">Add this page</button>
+    <button id="open" type="button">Open on369</button>
+  </div>
+  <hr>
+  <button id="saveTabs" type="button">Save open tabs as a group\u2026</button>
+  <div id="tabsBox" hidden>
+    <label for="gname">Group name</label>
+    <input id="gname" type="text" maxlength="60" value="Tab group" autocomplete="off">
+    <div id="tablist" class="tablist" role="group" aria-label="Open tabs"></div>
+    <div class="row"><button id="gsave" class="primary" type="button">Save group to on369</button></div>
+  </div>
+  <script src="../shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

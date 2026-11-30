@@ -1,0 +1,14 @@
+:root{ color-scheme: light dark; --bg:#fff; --fg:#14201a; --line:#c9d3cd; --accent:#1f7a4d; --accent-fg:#fff; }
+@media (prefers-color-scheme: dark){ :root{ --bg:#0f1a14; --fg:#e8f0eb; --line:#33473c; --accent:#3fae77; --accent-fg:#06130c; } }
+html,body{ margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+body{ width:320px; padding:14px; box-sizing:border-box; }
+h1{ font-size:15px; margin:0 0 10px; }
+label{ display:block; font-size:12px; opacity:.75; margin:8px 0 3px; }
+input{ width:100%; box-sizing:border-box; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; font:inherit; }
+input:focus-visible,button:focus-visible{ outline:2px solid var(--accent); outline-offset:1px; }
+.row{ display:flex; gap:8px; margin-top:12px; }
+button{ flex:1; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+button.primary{ background:var(--accent); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
+button:disabled{ opacity:.55; cursor:default; }
+#msg{ min-height:1.4em; margin:10px 0 0; font-size:13px; }
+#msg.err{ color:#c0392b; }

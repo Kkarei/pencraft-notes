@@ -1,0 +1,194 @@
+/* ---------- WINDOW MANAGER ---------- */
+  #windowLayer{
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+  }
+  .oswindow{
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    pointer-events: auto;
+    min-width: 220px;
+    min-height: 180px;
+  }
+  .oswindow-titlebar{
+    flex-shrink: 0;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 12px;
+    background: var(--bg-0);
+    border-bottom: 1px solid var(--border);
+    cursor: default;
+    touch-action: none;
+    user-select: none;
+  }
+  .oswindow-title{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: calc(12.5px * var(--fs, 1));
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .oswindow-icon{ width: 16px; height:16px; flex-shrink:0; display:flex; }
+  .oswindow-icon svg{ width:16px; height:16px; }
+  .oswindow-controls{ display:flex; align-items:center; gap:4px; flex-shrink:0; }
+  .win-btn{
+    width: 24px; height: 24px;
+    border-radius: 7px;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-secondary);
+    font-size: calc(13px * var(--fs, 1));
+    line-height: 1;
+    cursor: pointer;
+  }
+  .win-btn:hover{ background: var(--surface-hover); color: var(--text-primary); }
+  .win-btn.win-close:hover{ background: var(--danger); color: #fff; }
+  .oswindow-body{
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    position: relative;
+  }
+  .oswindow-resize{
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 18px; height: 18px;
+    cursor: nwse-resize;
+    touch-action: none;
+  }
+  .oswindow-resize::after{
+    content:"";
+    position:absolute; right:4px; bottom:4px;
+    width:8px; height:8px;
+    border-right: 2px solid var(--border-strong);
+    border-bottom: 2px solid var(--border-strong);
+    border-radius: 0 0 2px 0;
+  }
+
+  /* ---------- TASKBAR ---------- */
+  #taskbar{
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    height: calc(54px + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    z-index: 480;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding-left: calc(14px + var(--safe-left));
+    padding-right: calc(14px + var(--safe-right));
+    background: var(--bg-1);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    overflow-x: auto;
+  }
+  body.has-taskbar #taskbar{ display: flex; }
+  .taskbar-pill{
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 10px 0 8px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    max-width: 170px;
+  }
+  .taskbar-pill.active{ border-color: var(--border-strong); background: var(--surface-hover); }
+  .taskbar-pill .tb-icon{ width:15px; height:15px; flex-shrink:0; display:flex; }
+  .taskbar-pill .tb-icon svg{ width:15px; height:15px; }
+  .taskbar-pill .tb-label{
+    font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: var(--text-primary);
+    overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  }
+  .taskbar-pill .tb-close{
+    color: var(--text-tertiary);
+    font-size: calc(11px * var(--fs, 1));
+    width: 16px; height:16px;
+    border-radius: 5px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink: 0;
+  }
+  .taskbar-pill .tb-close:hover{ background: var(--danger); color:#fff; }
+
+  /* ---------- APP PICKER ---------- */
+  #appPickerList{ max-height: 280px; overflow-y: auto; margin: 2px -2px; padding: 0 2px; }
+  .app-pick-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+  .app-pick-row:hover{ background: var(--surface-hover); }
+  .app-pick-icon{
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .app-pick-icon svg{ width: 20px; height: 20px; }
+  .app-pick-row span{ font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: var(--text-primary); }
+  .import-summary{
+    font-size: calc(13px * var(--fs, 1));
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background: var(--bg-0);
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .import-summary b{ color: var(--text-primary); }
+
+  /* ---------- MOVE TO PICKER ---------- */
+  #movePickerList{ max-height: 320px; overflow-y: auto; margin: 2px -2px; padding: 0 2px; }
+  .move-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--text-primary);
+  }
+  .move-row:hover{ background: var(--surface-hover); }
+  .move-row .ctx-icon{ width: 18px; height: 18px; color: var(--text-tertiary); }
+  .move-row .ctx-icon svg{ width: 18px; height: 18px; }
+  .move-row span{ font-size: calc(13px * var(--fs, 1)); font-weight: 600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .move-empty{ font-size: calc(12.5px * var(--fs, 1)); color: var(--text-tertiary); text-align:center; padding: 20px 8px; }
+
+  @media (max-width: 640px){
+    .oswindow{ border-radius: 12px; }
+    #taskbar{ height: calc(50px + var(--safe-bottom)); padding-left: calc(10px + var(--safe-left)); padding-right: calc(10px + var(--safe-right)); }
+    .taskbar-pill{ max-width: 130px; height: 34px; }
+    body.has-taskbar #fab{ bottom: calc(70px + var(--safe-bottom)); }
+    body.has-taskbar #status{ bottom: calc(64px + var(--safe-bottom)); }
+  }
+
+  
