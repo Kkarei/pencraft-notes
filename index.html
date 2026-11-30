@@ -1,489 +1,1533 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="verdant" data-wallpaper="dots">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>on369 — Your Webtop</title>
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencraft Notes</title>
 <link rel="icon" type="image/png" href="icons/favicon.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#0f1a14">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="on369">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-<link rel="stylesheet" href="css/01-base-and-themes.css?v=32">
-<link rel="stylesheet" href="css/02-topbar-search.css?v=32">
-<link rel="stylesheet" href="css/03-settings.css?v=32">
-<link rel="stylesheet" href="css/04-webtop-icons.css?v=32">
-<link rel="stylesheet" href="css/05-windows-pickers.css?v=32">
-<link rel="stylesheet" href="css/06-apps-widgets.css?v=32">
-<link rel="stylesheet" href="css/07-modals-folders-overrides.css?v=32">
-<link rel="stylesheet" href="css/08-clock-widgets.css?v=32">
-<link rel="stylesheet" href="css/09-boards-webtops.css?v=32">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#154c79">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<!-- Stylesheets: order is semantic (cascade) and mirrors js/manifest.js `css` -->
+<link rel="stylesheet" href="css/01-foundation.css">
+<link rel="stylesheet" href="css/02-sidebar.css">
+<link rel="stylesheet" href="css/03-folder-tree.css">
+<link rel="stylesheet" href="css/04-pane-and-home.css">
+<link rel="stylesheet" href="css/05-fab.css">
+<link rel="stylesheet" href="css/06-editor.css">
+<link rel="stylesheet" href="css/07-modals-toast.css">
+<link rel="stylesheet" href="css/08-tool-calculator.css">
+<link rel="stylesheet" href="css/09-tool-calendar.css">
+<link rel="stylesheet" href="css/10-tool-table.css">
+<link rel="stylesheet" href="css/11-welcome-mobile-nav.css">
+<link rel="stylesheet" href="css/12-responsive.css">
+<link rel="stylesheet" href="css/13-sidebar-buttons-context-menu.css">
+<link rel="stylesheet" href="css/14-slide-panels-todo-map.css">
+<link rel="stylesheet" href="css/15-money-manager.css">
+<link rel="stylesheet" href="css/16-vault.css">
+<link rel="stylesheet" href="css/17-sidebar-nav-hub.css">
+<link rel="stylesheet" href="css/18-tool-panels.css">
+<link rel="stylesheet" href="css/19-storage-recovery.css">
 </head>
 <body>
 
-<div id="topbar">
-  <div class="brand">
-    <svg id="defaultLogoSvg" class="brand-logo" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 773.22 371.41" width="60" length="60" ><defs><style>.cls-1{fill:url(#linear-gradient-2);}.cls-2{fill:#fff;}.cls-3{fill:url(#linear-gradient);}</style><linearGradient id="linear-gradient" x1="4.61" y1="190.39" x2="773.22" y2="190.39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#11132d"/><stop offset="1" stop-color="#0c7155"/></linearGradient><linearGradient id="linear-gradient-2" x1="78.23" y1="190.39" x2="259.69" y2="190.39" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#10162f"/><stop offset="1" stop-color="#16383f"/></linearGradient></defs><rect class="cls-2" x="9.74" y="17.48" width="759.44" height="342.11" rx="170.03" ry="170.03"/><path class="cls-3" d="M610.56,9.37H167.27C77.81,9.37,4.61,82.57,4.61,172.03v36.73c0,89.46,73.2,162.65,162.66,162.65h443.29c89.46,0,162.66-73.19,162.66-162.65v-36.73c0-89.46-73.2-162.66-162.66-162.66ZM170.82,340.89c-71.11,0-128.75-67.38-128.75-150.5S99.71,39.89,170.82,39.89s128.76,67.39,128.76,150.5-57.65,150.5-128.76,150.5ZM408.36,316.44h-30v-53.21c0-13.49-.81-22.67-2.45-27.54-8.96-20.48-29.03-20.34-37.89,0-1.65,4.87-2.47,14.05-2.47,27.54v53.21h-30v-82.26c.47-7.08,1.52-12.78,3.15-17.11,6.02-11.91,17.36-19.62,30.05-21.26,8.28-1.15,16.46-1.44,24.79-1.28,18.6.35,43.12,9.3,44.82,39.55v82.36ZM527.18,284.35h.01c-2.78,4.74-6.17,9.14-10.16,13.21-13.09,13.33-29.61,19.99-49.58,19.99-17.06,0-33.53-4.29-49.41-12.87v-36.45c16.96,11.04,33.43,16.55,49.41,16.55,10.84,0,19.57-3.34,26.16-10.03,6.6-6.69,9.9-15.55,9.9-26.59,0-9.25-2.73-17.33-8.21-24.25-3.22-3.89-6.78-6.77-10.7-8.6-3.92-1.85-12.37-3.6-25.35-5.28l-2.9-.32v-30.77h1.93c14.05,0,24.77-3.01,32.12-9.04,7.34-6.01,11.02-14.76,11.02-26.25,0-10.35-3.57-18.78-10.7-25.24-7.15-6.46-16.5-9.7-28.09-9.7s-24.68,3.79-38.95,11.37v-31.94c13.09-6.79,27.36-10.2,42.81-10.2,20.71,0,37.05,5.62,49.01,16.88,10.97,10.32,16.91,24.1,17.82,41.35-6.17,10.27-11.23,20.97-15.25,32.09-2.17,5.96-3.97,11.93-5.43,17.91l-1.8,8.33c-1.89,9.88-2.83,19.78-2.83,29.69,0,24.73,6.39,44.78,19.17,60.16ZM604.82,266.32c-6.71,7.25-15.21,10.87-25.5,10.87-11.49,0-20.91-4.23-28.26-12.7-7.35-8.48-11.02-19.29-11.02-32.45,0-6.46.42-12.31,1.29-17.55,7.29-5.13,13.38-8.64,18.26-10.53,4.89-1.9,10.33-2.84,16.34-2.84,11.7,0,21.11,3.48,28.25,10.45,7.14,6.96,10.7,16.07,10.7,27.33s-3.36,20.18-10.06,27.42ZM665.28,181.61,621.38,173.75l10.81,7.66.36.26c4.58,2.08,9.56,3.12,14.95,3.12.3,0,.6,0,.9-.01l.9-.03c4.2-.19,8.52-1.05,12.81-2.43,0,0,5.86-2.45,10.03-4.45.05-.02.1-.05.15-.07,6.55-3.14,10.94-9.53,11.48-16.78.19-2.52.27-4.16.29-5.45.01-.19.01-.37.01-.54,0-5.69-.63-10.95-1.9-15.77-.05-.18-.1-.35-.14-.53-1.76-6.38-4.64-11.98-8.65-16.81-7.12-8.58-16.27-12.87-27.46-12.87-10.24,0-18.71,3.64-25.41,10.94-6.7,7.31-10.05,16.47-10.05,27.51,0,3.17.36,6.2,1.07,9.1.02.08.03.15.06.23,0,0,.5,3.74,3.29,8.57s6.5,8.35,6.5,8.35ZM643.5,215.51c-2.93-9.53-7.92-18.06-14.94-25.6l-8.36-7.62c-6.91-5.38-15.06-8.95-23.59-10.69l-14.15-1.23c-11.35.23-22.76,3.39-34.21,9.51.1-.31.2-.61.31-.91-.16.08-.32.16-.48.25,6.11-18.43,14.83-34.45,26.15-48.08,2.92-3.51,6.03-6.95,9.34-10.32,9.46-9.65,20.52-18.72,33.18-27.23l-4.73-6.17c.08-.05.15-.09.23-.14l-.4-.52c9.9-6.1,21.1-9.14,33.58-9.14,20.9,0,38,7.97,51.29,23.91,7.95,9.52,13.52,20.65,16.73,33.39,2.27,8.78,3.4,18.32,3.4,28.63,0,28.32-8.34,56.94-25.02,85.87-16.68,28.92-37.95,51.64-63.81,68.13l-15.06-18.76c.08-.05.16-.1.24-.15l-.41-.51c4.97-2.99,9.64-6.74,14-11.23,6.61-6.81,11.32-12.68,16.42-20,5.81-8.33,12.73-18.36,20.18-32.25,6.25-11.65,11.92-29.58,11.92-29.58,0,0-5.33,4.18-12.84,6.88-6.46,2.32-18.97,3.57-18.97,3.57Z"/><path class="cls-1" d="M259.69,190.39c0,59.46-40.62,107.66-90.73,107.66s-90.73-48.2-90.73-107.66,40.62-107.66,90.73-107.66,90.73,48.21,90.73,107.66Z"/></svg>
-    <img id="customLogoImg" class="brand-logo" style="display:none" alt="Custom logo">
+<div class="app">
+
+  <!-- ── Sidebar backdrop (mobile) ── -->
+  <div class="sb-overlay" id="sbOverlay"></div>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="logo">Pen<em>craft</em></div>
+      <div class="sb-head-actions">
+        <div class="theme-switch" id="themeSwitch">
+          <button class="btn-icon" id="btnTheme" title="Theme"></button>
+          <div class="theme-menu" id="themeMenu">
+            <div class="theme-item" data-theme="light">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+              Light
+              <svg class="theme-item-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="theme-item" data-theme="dark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Dark
+              <svg class="theme-item-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="theme-item" data-theme="reading">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+              Reading
+              <svg class="theme-item-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+        </div>
+        <button class="btn-icon" id="btnSbSearch" title="Search notes" style="width:28px;height:28px;flex-shrink:0">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- ════════════════════════════════════════════════════════
+         WORKSPACE NAVIGATION HUB (redesigned sidebar)
+         Notes/Folders browsing already lives on the Home desktop,
+         so this panel is a pure navigation + tools hub: quick
+         access to special note views and the productivity modules.
+         Items use [data-nav-view] for views handled by setView()
+         (Home/Favorites/Recent/Trash/Vault), and dedicated ids for
+         items that open a tool panel instead (Todo/MAPs/Expense/
+         Backup/Statistics/Settings). See updateSbNavState() and the
+         "Sidebar navigation hub" JS section below for the wiring.
+    ════════════════════════════════════════════════════════ -->
+    <nav class="sb-nav" id="sbNav" aria-label="Workspace navigation">
+
+      <div class="sb-nav-group">
+        <button class="sb-nav-item sb-nav-main" type="button" data-nav-view="home">
+          <span class="sb-nav-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+          <span class="sb-nav-label">Home</span>
+        </button>
+      </div>
+
+      <div class="sb-nav-sep"></div>
+
+      <div class="sb-nav-group">
+        <div class="sb-nav-heading">Quick Access</div>
+        <button class="sb-nav-item" type="button" data-nav-view="favorites">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="sb-nav-label">Favorites</span>
+          <span class="sb-nav-count" id="navFavCount"></span>
+        </button>
+        <button class="sb-nav-item" type="button" data-nav-view="recent">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <span class="sb-nav-label">Recent</span>
+        </button>
+        <button class="sb-nav-item" type="button" data-nav-view="trash">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></span>
+          <span class="sb-nav-label">Trash</span>
+          <span class="sb-nav-count" id="navTrashCount"></span>
+        </button>
+        <button class="sb-nav-item" type="button" data-nav-view="vault">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+          <span class="sb-nav-label">Vault</span>
+        </button>
+      </div>
+
+      <div class="sb-nav-sep"></div>
+
+      <div class="sb-nav-group">
+        <div class="sb-nav-heading">Productivity</div>
+        <button class="sb-nav-item" type="button" id="navTodoBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="9 12 11 14 15 10"/></svg></span>
+          <span class="sb-nav-label">To-Do Lists</span>
+          <span class="sb-nav-count" id="navTodoCount"></span>
+        </button>
+        <button class="sb-nav-item" type="button" id="navMapBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+          <span class="sb-nav-label">Achievement Plans</span>
+          <span class="sb-nav-count" id="navMapCount"></span>
+        </button>
+        <button class="sb-nav-item" type="button" id="navMMBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M1 10h22" stroke-width="2"/></svg></span>
+          <span class="sb-nav-label">Expense Tracker</span>
+          <span class="sb-nav-count" id="navMMCount"></span>
+        </button>
+      </div>
+
+      <div class="sb-nav-sep"></div>
+
+      <div class="sb-nav-group">
+        <div class="sb-nav-heading">System</div>
+        <button class="sb-nav-item" type="button" id="navBackupBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>
+          <span class="sb-nav-label">Backup &amp; Sync</span>
+        </button>
+        <button class="sb-nav-item" type="button" id="navStatsBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <span class="sb-nav-label">Statistics</span>
+        </button>
+        <button class="sb-nav-item" type="button" id="navSettingsBtn">
+          <span class="sb-nav-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          <span class="sb-nav-label">Settings</span>
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- ── Legacy library UI (hidden — see CSS comment above) ── -->
+    <div class="sb-search">
+      <div class="search-wrap">
+        <svg class="search-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input class="search-inp" id="searchInp" type="text" placeholder="Search notes…" autocomplete="off">
+      </div>
+    </div>
+    <div class="folders-section" id="foldersSection">
+      <div class="fs-header">
+        <button class="fs-toggle" id="fsToggle" title="Show/hide folder library">
+          <svg class="fs-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="9 18 15 12 9 6"/></svg>
+          Library
+        </button>
+        <div class="fs-actions">
+          <button class="fs-action-btn" id="btnToggleAllFolders" title="Expand/collapse all folders" aria-label="Expand or collapse all folders">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 12 13 17 8"/><polyline points="7 15 12 20 17 15"/></svg>
+          </button>
+          <button class="fs-action-btn btn-new-folder" id="btnNewFolderRoot" title="New folder" aria-label="Create new folder">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.5l1.5 2H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="10.5" x2="12" y2="14.5"/><line x1="10" y1="12.5" x2="14" y2="12.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="fs-body" id="fsBody" role="tree" aria-label="Folder library"></div>
+    </div>
+    <div class="sb-sort">
+      <label for="sortSel">Sort</label>
+      <select id="sortSel">
+        <option value="modified-desc">Last edited (newest)</option>
+        <option value="modified-asc">Last edited (oldest)</option>
+        <option value="created-desc">Date created (newest)</option>
+        <option value="created-asc">Date created (oldest)</option>
+        <option value="title-asc">Title (A–Z)</option>
+        <option value="title-desc">Title (Z–A)</option>
+        <option value="size-desc">Size (largest)</option>
+        <option value="size-asc">Size (smallest)</option>
+      </select>
+    </div>
+    <div class="sel-bar" id="selBar">
+      <button id="selCancel" title="Exit selection">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="sel-count" id="selCount">0 selected</div>
+      <button id="selAll">All</button>
+      <button id="selMove" title="Move selected notes to a folder">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="10" x2="12" y2="16"/><polyline points="9 13 12 10 15 13"/></svg>
+        Move
+      </button>
+      <button id="selArchive" title="Archive selected notes">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        <span class="sb-lbl">Archive</span>
+      </button>
+      <button id="selRestore" title="Restore selected notes" style="display:none">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+        Restore
+      </button>
+      <button id="selExport" title="Export selected notes as a .zip of Markdown files">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export
+      </button>
+      <button class="danger" id="selDel">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        <span class="sb-lbl">Delete</span>
+      </button>
+    </div>
+    <div class="notes-list" id="notesList"></div>
+    <div class="sb-foot">
+      <div class="sb-module-btns">
+        <button class="btn-module" id="btnSbTodo">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="9 12 11 14 15 10"/></svg>
+          Tasks<span class="mod-badge" id="todoBadge" style="display:none">0</span>
+        </button>
+        <button class="btn-module" id="btnSbMap">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+          MAPs<span class="mod-badge mod-badge-map" id="mapBadge" style="display:none">0</span>
+        </button>
+        <button class="btn-module" id="btnSbMM">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 7H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M1 10h22M12 14h.01" stroke-width="2.5"/>
+          </svg>
+          Money<span class="mod-badge mod-badge-mm" id="mmBadge" style="display:none">0</span>
+        </button>
+      </div>
+      <div class="sb-count" id="sbCount">0 notes</div>
+      <div class="sb-io-row">
+        <button class="btn-import-sb" id="btnImportSb">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Import
+        </button>
+        <button class="btn-export-sb" id="btnExportAllSb" title="Export all notes as a .zip of Markdown files">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Editor pane ── -->
+  <main class="editor-pane">
+
+    <!-- Welcome / Home Desktop -->
+    <div class="welcome" id="welcome">
+      <div class="home-topbar">
+        <button class="btn-hamburger" id="btnHamburgerWelcome" title="Open notes">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6"  x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <button class="home-brand" id="homeBrand" title="Go to Home">
+          <span class="home-brand-mark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </span>
+          <span class="home-brand-text">Pen<em>craft</em></span>
+        </button>
+        <div class="home-search">
+          <div class="ws-field">
+            <svg class="ws-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input class="ws-inp" id="wsInp" type="text" placeholder="Search notes &amp; folders…" autocomplete="off">
+          </div>
+          <div class="home-search-drop" id="wsResults"></div>
+        </div>
+        <div class="home-view-toggle" role="group" aria-label="View mode">
+          <button class="hv-btn" id="homeViewGrid" title="Grid view" aria-label="Grid view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+          <button class="hv-btn" id="homeViewList" title="List view" aria-label="List view">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+        <!-- Sort dropdown for the home screen -->
+        <div class="home-sort-drop" id="homeSortDrop">
+          <button class="hv-btn home-sort-btn" id="homeSortBtn" title="Sort notes">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="9" y2="18"/></svg>
+          </button>
+          <div class="home-sort-menu" id="homeSortMenu">
+            <div class="tools-menu-label">Sort by</div>
+            <button class="home-sort-item" data-sort="modified-desc">Last edited (newest)</button>
+            <button class="home-sort-item" data-sort="modified-asc">Last edited (oldest)</button>
+            <button class="home-sort-item" data-sort="created-desc">Created (newest)</button>
+            <button class="home-sort-item" data-sort="created-asc">Created (oldest)</button>
+            <button class="home-sort-item" data-sort="title-asc">Title (A–Z)</button>
+            <button class="home-sort-item" data-sort="title-desc">Title (Z–A)</button>
+          </div>
+        </div>
+        <!-- Icon size control -->
+        <div class="home-icon-size" title="Adjust icon size">
+          <button class="his-btn" id="homeIconMinus" aria-label="Decrease icon size" title="Smaller">−</button>
+          <span class="his-sep"></span>
+          <button class="his-btn" id="homeIconPlus" aria-label="Increase icon size" title="Larger">+</button>
+        </div>
+      </div>
+      <div class="home-body" id="homeBodyEl">
+        <div class="home-crumbbar" id="homeCrumbbar"></div>
+        <!-- Home-screen selection bar (independent from sidebar sel-bar) -->
+        <div class="home-sel-bar" id="homeSelBar">
+          <button class="hsb-btn" id="homeSelCancel" title="Cancel selection">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <span class="hsb-count" id="homeSelCount">0 selected</span>
+          <button class="hsb-btn" id="homeSelAll">All</button>
+          <button class="hsb-btn" id="homeSelMove" title="Move selected">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Move
+          </button>
+          <button class="hsb-btn" id="homeSelArchive">Archive</button>
+          <button class="hsb-btn" id="homeSelRestore" style="display:none">Restore</button>
+          <button class="hsb-btn" id="homeSelExport" title="Export as ZIP">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <button class="hsb-btn danger" id="homeSelDelete">Delete</button>
+        </div>
+        <div id="homeDesktop"></div>
+      </div>
+    </div>
+
+    <!-- Go-to-top button (appears when scrolled near bottom of home body) -->
+    <button class="go-top-btn" id="goTopBtn" aria-label="Back to top" title="Back to top">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Floating Action Button — fixed, bottom-center, visible on home screen only -->
+    <div class="fab-wrap" id="fabWrap" aria-hidden="true">
+      <!-- Speed-dial options (appear above FAB when open) -->
+      <div class="fab-menu" id="fabMenu" role="menu" aria-label="Create new">
+        <button class="fab-menu-item" id="fabExpense" role="menuitem">
+          <div class="fm-ico fm-ico-expense">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="fm-label">Expense Tracker<span class="fm-count" id="fabExpenseCount">0</span></span>
+        </button>
+        <button class="fab-menu-item" id="fabMap" role="menuitem">
+          <div class="fm-ico fm-ico-map">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          </div>
+          <span class="fm-label">Achievement Map<span class="fm-count" id="fabMapCount">0</span></span>
+        </button>
+        <button class="fab-menu-item" id="fabTodo" role="menuitem">
+          <div class="fm-ico fm-ico-todo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="fm-label">Todo List<span class="fm-count" id="fabTodoCount">0</span></span>
+        </button>
+        <button class="fab-menu-item" id="fabNote" role="menuitem">
+          <div class="fm-ico fm-ico-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+          </div>
+          <span class="fm-label">New Note<span class="fm-count" id="fabNoteCount">0</span></span>
+        </button>
+      </div>
+      <!-- Main FAB button -->
+      <button class="home-fab" id="homeFab" title="Create new…" aria-label="Create new" aria-haspopup="true" aria-expanded="false">
+        <svg class="fab-ico-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <svg class="fab-ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Editor UI -->
+    <div id="editorUI">
+
+      <!-- Header -->
+      <div class="note-header">
+        <button class="btn-hamburger" id="btnHamburger" title="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6"  x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <input class="title-inp" id="titleInp" type="text" placeholder="Untitled note…" autocomplete="off" spellcheck="true">
+        <div class="hdr-actions">
+          <!-- New note — always visible on mobile (left side) -->
+          <button class="btn-icon" id="btnNew" title="New note (Ctrl+N)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <!-- Save — always visible, right next to New and before Delete -->
+          <button class="btn-icon" id="btnSave" title="Save & close">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+          </button>
+          <!-- Delete — always visible on mobile -->
+          <button class="btn-icon dng" id="btnDel" title="Delete note">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+          <!-- Export dropdown — hidden on very small screens -->
+          <div class="exp-drop hdr-hide-sm" id="expDrop">
+            <button class="btn-icon" id="btnExp" title="Export note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </button>
+            <div class="exp-menu" id="expMenu">
+              <div class="exp-item" data-fmt="md"><span class="ext-badge">MD</span>Markdown</div>
+              <div class="exp-item" data-fmt="txt"><span class="ext-badge">TXT</span>Plain Text</div>
+              <div class="exp-item" data-fmt="pdf"><span class="ext-badge">PDF</span>PDF Document</div>
+              <div class="exp-item" data-fmt="doc"><span class="ext-badge">DOC</span>Word Document</div>
+            </div>
+          </div>
+          <!-- Close note — ALWAYS visible, pushed to far right by margin -->
+          <button class="btn-icon btn-close-note" id="btnClose" title="Close note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Folder breadcrumb / Archive / Trash banner -->
+      <div class="note-meta-bar" id="noteMetaBar"></div>
+
+      <!-- Date/Time strip: Auto toggle | DATE label | datetime input -->
+      <div class="note-datetime">
+        <button class="dt-toggle auto" id="dtToggle" type="button"
+          title="Toggle between auto-updating and fixed date/time">
+          <span class="dt-dot"></span>
+          <span class="dt-mode-txt">Auto</span>
+        </button>
+        <span class="dt-label">Date</span>
+        <input class="dt-inp" id="dtInp" type="datetime-local" step="60">
+      </div>
+
+      <!-- Toolbar -->
+      <div class="toolbar" id="toolbar">
+        <!-- Undo / Redo / Tab -->
+        <button class="tb-btn" data-cmd="undo" title="Undo (Ctrl+Z)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+          </svg>
+        </button>
+        <button class="tb-btn" data-cmd="redo" title="Redo (Ctrl+Y)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/>
+          </svg>
+        </button>
+        <!-- Tab indent next to Undo/Redo -->
+        <button class="tb-btn" id="btnTab" title="Insert tab / indent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+            <line x1="20" y1="6" x2="20" y2="18"/>
+          </svg>
+        </button>
+        <div class="tb-div"></div>
+
+        <!-- Font Family picker ─────────────────────────────────────────────
+             Opens a fixed-position panel listing curated font families.
+             Applies via execCommand('fontName') on the current selection.
+             On cursor-move / keyup the label syncs to the selection's font.
+        -->
+        <div class="tb-font-wrap" id="fontFamilyWrap">
+          <button class="tb-font-btn" id="btnFontFamily" title="Font family" aria-haspopup="listbox" aria-expanded="false">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+            <span class="tb-font-label" id="fontFamilyLabel">Font</span>
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="tb-font-panel" id="fontFamilyPanel" role="listbox" aria-label="Font family"></div>
+        </div>
+
+        <!-- Font Size picker ───────────────────────────────────────────────
+             Uses execCommand('fontSize') with 1-7 legacy values mapped to
+             pt sizes, then immediately converts the generated <font> tag to
+             an inline span with an explicit font-size so the editor stores
+             clean, readable markup rather than opaque size="4" attributes.
+        -->
+        <div class="tb-font-wrap" id="fontSizeWrap">
+          <button class="tb-font-btn" id="btnFontSize" title="Font size" aria-haspopup="listbox" aria-expanded="false">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4M5 4v10M9 16l4-8 4 8"/><line x1="10.6" y1="13" x2="16.4" y2="13"/><path d="M18 16h3M19.5 13v7"/></svg>
+            <span class="tb-font-label" id="fontSizeLabel">Size</span>
+            <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="tb-font-panel tb-size-panel" id="fontSizePanel" role="listbox" aria-label="Font size"></div>
+        </div>
+
+        <div class="tb-div"></div>
+        <!-- Text style: Bold / Italic / Underline / Strikethrough / Caps -->
+        <button class="tb-btn" data-cmd="bold"          title="Bold (Ctrl+B)"><span class="tb-b">B</span></button>
+        <button class="tb-btn" data-cmd="italic"        title="Italic (Ctrl+I)"><span class="tb-i">I</span></button>
+        <button class="tb-btn" data-cmd="underline"     title="Underline (Ctrl+U)"><span class="tb-u">U</span></button>
+        <button class="tb-btn" data-cmd="strikethrough" title="Strikethrough"><span class="tb-s">S</span></button>
+        <button class="tb-btn" id="btnCaps" title="Toggle case (Aa)">
+          <span style="font-weight:700;font-size:11px;letter-spacing:-.3px;line-height:1">Aa</span>
+        </button>
+        <div class="tb-div"></div>
+        <!-- Headings -->
+        <button class="tb-btn" data-cmd="h1" title="Heading 1" style="font-size:13px;font-weight:700">H1</button>
+        <button class="tb-btn" data-cmd="h2" title="Heading 2" style="font-size:12.5px;font-weight:600">H2</button>
+        <button class="tb-btn" data-cmd="h3" title="Heading 3" style="font-size:12px;font-weight:600">H3</button>
+        <div class="tb-div"></div>
+        <!-- Lists -->
+        <button class="tb-btn" data-cmd="insertUnorderedList" title="Bullet list">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button class="tb-btn" data-cmd="insertOrderedList" title="Numbered list">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+        </button>
+        <div class="tb-div"></div>
+        <!-- Block -->
+        <button class="tb-btn" data-cmd="blockquote" title="Blockquote">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        </button>
+        <button class="tb-btn" data-cmd="code" title="Inline code">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </button>
+        <div class="tb-div"></div>
+        <!-- Align -->
+        <button class="tb-btn" data-cmd="justifyLeft"   title="Align left">  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/></svg></button>
+        <button class="tb-btn" data-cmd="justifyCenter" title="Align center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="17" y1="12" x2="7" y2="12"/><line x1="19" y1="18" x2="5" y2="18"/></svg></button>
+        <button class="tb-btn" data-cmd="justifyRight"  title="Align right"> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="7" y2="18"/></svg></button>
+        <div class="tb-div"></div>
+        <!-- Misc -->
+        <button class="tb-btn" data-cmd="link" title="Insert link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>
+        <button class="tb-btn" data-cmd="hr" title="Horizontal rule" style="font-size:16px;letter-spacing:-.5px;">—</button>
+        <button class="tb-btn" data-cmd="removeFormat" title="Clear formatting">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M5 20h6"/><path d="M13 4l-4 16"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+        </button>
+        <div class="tb-div"></div>
+        <!-- Calculator -->
+        <button class="tb-btn" id="btnCalc" title="Calculator">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01" stroke-width="3"/></svg>
+        </button>
+        <!-- Calendar -->
+        <button class="tb-btn" id="btnCal" title="Calendar">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+        <!-- Table -->
+        <button class="tb-btn" id="btnTbl" title="Insert table">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </button>
+      </div>
+      <div class="editor-wrap">
+        <div class="editor" id="editor"
+          contenteditable="true"
+          spellcheck="true"
+          data-ph="Begin writing your note…"></div>
+      </div>
+
+      <!-- Status bar -->
+      <div class="status-bar">
+        <div class="st-left">
+          <span class="st-item" id="wc">0 words</span>
+          <span class="st-item" id="cc">0 chars</span>
+        </div>
+        <div class="save-ind" id="saveInd">
+          <div class="save-dot"></div>
+          <span id="saveTxt">All saved</span>
+        </div>
+      </div>
+
+    </div><!-- /editorUI -->
+  </main>
+</div><!-- /app -->
+
+
+<!-- ── Context Menu ── -->
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" data-ctx="addTask">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="9 12 11 14 15 10"/></svg>
+    Add to Tasks
   </div>
-  <div id="webtopTabs" class="webtop-tabs" role="tablist" aria-label="Webtops"></div>
-  <div id="userNoteTop" class="user-note-top" style="display:none"></div>
-  <div class="topbar-right">
-    <div id="clock" role="button" tabindex="0" aria-haspopup="true" aria-label="Open calendar"><span class="time">--:--</span><span class="date">--</span></div>
-    <div class="iconbtn" id="cloudBtn" role="button" tabindex="0" title="Cloud backup" aria-label="Cloud backup">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"></path></svg>
+  <div class="ctx-item" data-ctx="addToMM" id="ctxAddMM" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 7H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M1 10h22M12 14h.01" stroke-width="2.5"/>
+    </svg>
+    Add to Money Manager
+  </div>
+</div>
+
+<!-- ── Money Manager Panel ── -->
+<div class="mm-panel" id="mmPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M1 10h22" stroke-width="2"/></svg>
+      Money Manager
     </div>
-    <div class="iconbtn" id="backupBtn" role="button" tabindex="0" title="Backup &amp; restore (files)" aria-label="Backup and restore files">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+    <button class="btn-add-task" id="btnNewTracker" style="width:auto;padding:5px 12px;font-size:12px;gap:4px">+ New</button>
+    <button class="panel-close" id="btnMMClose">×</button>
+  </div>
+
+  <!-- Dashboard: tracker list -->
+  <div id="mmDashboard" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div class="mm-search-bar">
+      <input class="mm-search-inp" id="mmSearchInp" placeholder="Search trackers, entries…" type="text" autocomplete="off">
     </div>
-    <div class="iconbtn" id="settingsBtn" role="button" tabindex="0" title="Appearance" aria-label="Appearance settings" aria-haspopup="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    <div class="mm-list" id="mmTrackerList"></div>
+  </div>
+
+  <!-- Tracker detail view -->
+  <div id="mmTrackerView" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+    <div class="mm-detail-nav-row">
+      <button class="btn-map-nav" id="btnMMBack">← Trackers</button>
+      <button class="btn-sec" id="btnMMExport" style="padding:4px 10px;font-size:12px;margin-left:auto">Export to Note</button>
+      <button class="btn-dng" id="btnMMDeleteTracker" style="padding:4px 10px;font-size:12px">Delete</button>
+    </div>
+    <div style="flex:1;overflow-y:auto">
+      <div class="mm-detail-hdr">
+        <div class="mm-detail-title" id="mmDetailTitle"></div>
+        <div class="mm-detail-desc"  id="mmDetailDesc"></div>
+      </div>
+      <div class="mm-balance-box">
+        <div class="mm-balance-label">Current Balance</div>
+        <div class="mm-balance-amount mm-bal-zero" id="mmBalanceAmt">0</div>
+        <div id="mmTargetRow" style="display:none">
+          <div class="mm-target-row">
+            <span class="mm-target-label" id="mmTargetLbl"></span>
+            <div class="mm-prog-wrap"><div class="mm-prog-fill" id="mmProgFill" style="width:0%"></div></div>
+            <span class="mm-prog-pct" id="mmProgPct"></span>
+          </div>
+        </div>
+      </div>
+      <div class="mm-cols">
+        <!-- Income column -->
+        <div class="mm-col">
+          <div class="mm-col-hdr">
+            <span class="mm-col-title">Income</span>
+            <span class="mm-col-total-inc" id="mmTotalInc">0</span>
+          </div>
+          <div id="mmIncomeRows"></div>
+          <div class="mm-add-entry-row">
+            <input class="mm-add-name" id="mmAddIncName" placeholder="Source…" autocomplete="off">
+            <input class="mm-add-amount" id="mmAddIncAmt" type="number" min="0" placeholder="Amount">
+            <button class="mm-add-btn" id="btnAddIncome">+ Add</button>
+          </div>
+          <div class="mm-col-footer">
+            <span class="mm-col-footer-lbl">Total Income</span>
+            <span class="mm-col-footer-val mm-col-total-inc" id="mmTotalIncFoot">0</span>
+          </div>
+        </div>
+        <!-- Expense column -->
+        <div class="mm-col">
+          <div class="mm-col-hdr">
+            <span class="mm-col-title">Expenses</span>
+            <span class="mm-col-total-exp" id="mmTotalExp">0</span>
+          </div>
+          <div id="mmExpenseRows"></div>
+          <div class="mm-add-entry-row">
+            <input class="mm-add-name" id="mmAddExpName" placeholder="Expense…" autocomplete="off">
+            <input class="mm-add-amount" id="mmAddExpAmt" type="number" min="0" placeholder="Amount">
+            <button class="mm-add-btn" id="btnAddExpense">+ Add</button>
+          </div>
+          <div class="mm-col-footer">
+            <span class="mm-col-footer-lbl">Total Expenses</span>
+            <span class="mm-col-footer-val mm-col-total-exp" id="mmTotalExpFoot">0</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<div id="calendarPop">
-  <div id="calMainView">
-    <div class="cal-header">
-      <div class="cal-nav">
-        <div class="iconbtn cal-nav-btn" id="calPrevMonth" role="button" tabindex="0" aria-label="Previous month">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
-        </div>
-        <span id="calMonthLabel">Month Year</span>
-        <div class="iconbtn cal-nav-btn" id="calNextMonth" role="button" tabindex="0" aria-label="Next month">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
-        </div>
-      </div>
-      <div class="iconbtn" id="calSettingsBtn" role="button" tabindex="0" aria-label="Date and time settings" aria-haspopup="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </div>
+<!-- ── Backup & Sync Panel ──
+     New System page. Reuses the existing export-as-zip and import
+     flows so backup/restore logic lives in one place. -->
+<div class="backup-panel" id="backupPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      Backup &amp; Sync
     </div>
-    <div class="cal-weekdays"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
-    <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-today-row" id="calTodayLabel">Today</div>
+    <button class="panel-close" id="btnBackupClose">×</button>
   </div>
-  <div id="calSettingsView" style="display:none">
-    <div class="cal-header">
-      <div class="iconbtn cal-nav-btn" id="calSettingsBack" role="button" tabindex="0" aria-label="Back to calendar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+  <div class="tool-panel-body">
+    <div class="bk-card">
+      <h4>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.02-3.33"/></svg>
+        Snapshots
+      </h4>
+      <p>Pencraft automatically saves up to 8 snapshots. Restore a previous state if something goes wrong.</p>
+      <button class="bk-btn" id="btnViewSnapshots">View &amp; Restore Snapshots</button>
+    </div>
+	<div class="bk-card" id="cloudSyncCard"></div>
+    <div class="bk-card">
+      <h4>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Backup Now
+      </h4>
+      <p>Export every note as a .zip of Markdown files, saved straight to your device.</p>
+      <button class="bk-btn prim" id="btnBackupNow">Backup Now</button>
+    </div>
+    <div class="bk-card">
+      <h4>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Restore Backup
+      </h4>
+      <p>Import notes from a previously exported Markdown, ZIP, or text file.</p>
+      <button class="bk-btn" id="btnRestoreBackup">Restore Backup</button>
+    </div>
+    <div class="bk-card" id="driveSyncCard"></div>
+  </div>
+</div>
+
+<!-- ── Statistics Panel ──
+     New System page. Pulls counts directly from the same in-memory
+     arrays (notes/folders/tasks/maps/trackers) the rest of the app
+     already uses, so figures always match the live data. -->
+<div class="stats-panel" id="statsPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Statistics
+    </div>
+    <button class="panel-close" id="btnStatsClose">×</button>
+  </div>
+  <div class="tool-panel-body" id="statsBody"></div>
+</div>
+
+<!-- ── Settings Panel ──
+     New System page consolidating the existing theme switcher and
+     a couple of useful shortcuts (Vault, Backup & Sync). -->
+<div class="settings-panel" id="settingsPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </div>
+    <button class="panel-close" id="btnSettingsClose">×</button>
+  </div>
+  <div class="tool-panel-body">
+    <div class="set-section">
+      <div class="set-section-title">Appearance</div>
+      <div class="set-theme-row">
+        <button class="set-theme-opt" data-set-theme="light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          Light
+        </button>
+        <button class="set-theme-opt" data-set-theme="dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          Dark
+        </button>
+        <button class="set-theme-opt" data-set-theme="reading">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H12v18H4.5A2.5 2.5 0 0 0 2 22z"/><path d="M22 4.5A2.5 2.5 0 0 0 19.5 2H12v18h7.5a2.5 2.5 0 0 1 2.5 2z"/></svg>
+          Reading
+        </button>
       </div>
-      <span style="font-family:var(--font-display); font-size:13px; font-weight:700;">Date &amp; time</span>
-      <span style="width:26px"></span>
     </div>
-    <div class="pop-label">Time format</div>
-    <div class="seg-row" id="timeFormatSeg">
-      <button type="button" class="seg-btn" data-val="auto">Auto</button>
-      <button type="button" class="seg-btn" data-val="12h">12-hour</button>
-      <button type="button" class="seg-btn" data-val="24h">24-hour</button>
+    <div class="set-section">
+      <div class="set-section-title">Privacy</div>
+      <div class="set-row">
+        <span>Vault — password-protected notes</span>
+        <button class="set-row-btn" id="btnSettingsVault">Open →</button>
+      </div>
     </div>
-    <div class="pop-label">Date format</div>
-    <div class="fit-select-wrap">
-      <select id="dateFormatSelect" class="fit-select" aria-label="Date format"></select>
-      <span class="fit-select-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+    <div class="set-section">
+      <div class="set-section-title">Data</div>
+      <div class="set-row">
+        <span>Backup &amp; Sync</span>
+        <button class="set-row-btn" id="btnSettingsBackup">Open →</button>
+      </div>
+      <div class="set-row">
+        <span>Statistics</span>
+        <button class="set-row-btn" id="btnSettingsStats">Open →</button>
+      </div>
     </div>
-    <div class="pop-label">Time zone</div>
-    <div class="fit-select-wrap">
-      <select id="timeZoneSelect" class="fit-select" aria-label="Time zone"></select>
-      <span class="fit-select-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
+	<div class="set-section">
+        <div class="set-section-title">This Device</div>
+        <div class="set-row">
+            <span>Shared or public computer? Log out to remove your data from this browser.</span>
+        </div>
+        <button class="btn-dng" id="btnLogoutDevice" style="width:100%;margin-top:10px">Log Out &amp; Clear This Device</button>
+    </div>
+    <div class="set-section">
+      <div class="set-section-title">About</div>
+      <div class="set-about">Pencraft Notes — a single-file notes &amp; productivity workspace. Your data is stored locally on this device.</div>
     </div>
   </div>
 </div>
 
-<div id="settingsPop">
-  <div class="pop-head" id="settingsHead" title="Drag to move"><span>Settings</span><span class="pop-hint">drag to move</span></div>
-  <div class="settings-tabs" id="settingsTabs" role="tablist" aria-label="Settings sections">
-    <button type="button" role="tab" class="stab active" data-tab="look" aria-selected="true">Look</button>
-    <button type="button" role="tab" class="stab" data-tab="wallpaper" aria-selected="false">Wallpaper</button>
-    <button type="button" role="tab" class="stab" data-tab="layout" aria-selected="false">Layout</button>
-    <button type="button" role="tab" class="stab" data-tab="note" aria-selected="false">Usernote</button>
-    <button type="button" role="tab" class="stab" data-tab="more" aria-selected="false">More</button>
-  </div>
-  <div class="spane" role="tabpanel" data-pane="look">
-  <div class="pop-label">Theme</div>
-  <div class="theme-grid" id="themeGrid"></div>
-  <div class="pop-label">Font</div>
-  <select id="fontSelect" class="set-select" aria-label="Font"></select>
-  <div id="fontPreview" class="font-preview">The quick brown fox jumps over the lazy dog 0123</div>
-  <div class="row-sub">Fonts other than the system ones are fetched from Google Fonts or Fontshare when you pick them.</div>
-  <div class="pop-label">Font size</div>
-  <div class="icon-size-row">
-    <div class="iconbtn" id="fontSizeDown" role="button" tabindex="0" aria-label="Smaller text" title="Smaller text">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+<!-- New Tracker Modal -->
+<div class="overlay" id="mmNewTrackerModal">
+  <div class="modal">
+    <div class="modal-title">New Expense Tracker</div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:18px">
+      <div class="tf-row">
+        <label class="tf-label">Goal / Target *</label>
+        <input class="tf-inp" id="mmNewGoal" placeholder="e.g. School Fees, Church Project…" autocomplete="off">
+      </div>
+      <div class="tf-row">
+        <label class="tf-label">Description</label>
+        <input class="tf-inp" id="mmNewDesc" placeholder="Short purpose of this tracker…" autocomplete="off">
+      </div>
+      <div class="tf-row">
+        <label class="tf-label">Target Amount <span style="color:var(--txt4);font-weight:400">(optional)</span></label>
+        <input class="tf-inp" id="mmNewTarget" type="number" min="0" placeholder="e.g. 50000">
+      </div>
     </div>
-    <input type="range" id="fontSizeRange" class="size-range" min="70" max="150" step="5" value="100" aria-label="Font size">
-    <span id="fontSizeReadout">100%</span>
-    <div class="iconbtn" id="fontSizeUp" role="button" tabindex="0" aria-label="Larger text" title="Larger text">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    <div class="modal-foot">
+      <button class="btn-sec" id="btnCancelTracker">Cancel</button>
+      <button class="btn-prim" id="btnCreateTracker">Create Tracker</button>
     </div>
   </div>
-  <div class="pop-label">Icon size</div>
-  <div class="icon-size-row">
-    <div class="iconbtn" id="iconSizeDown" role="button" tabindex="0" aria-label="Decrease icon size" title="Smaller icons">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+</div>
+
+<!-- Add to Money Manager from Note Modal -->
+<div class="overlay" id="mmAddFromNoteModal">
+  <div class="modal">
+    <div class="modal-title">Add to Money Manager</div>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-bottom:18px">
+      <div class="tf-row">
+        <label class="tf-label">Tracker</label>
+        <select class="tf-select" id="mmNoteTracker"></select>
+      </div>
+      <div class="tf-row">
+        <label class="tf-label">Type</label>
+        <div style="display:flex;gap:14px;padding:2px 0">
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:var(--txt2)"><input type="radio" name="mmNoteType" value="income" checked style="accent-color:var(--goldd)"> Income</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;color:var(--txt2)"><input type="radio" name="mmNoteType" value="expense" style="accent-color:var(--goldd)"> Expense</label>
+        </div>
+      </div>
+      <div class="tf-row">
+        <label class="tf-label">Name / Source</label>
+        <input class="tf-inp" id="mmNoteName" placeholder="e.g. Offering, Rent…" autocomplete="off">
+      </div>
+      <div class="tf-row">
+        <label class="tf-label">Amount</label>
+        <input class="tf-inp" id="mmNoteAmount" type="number" min="0" placeholder="0">
+      </div>
     </div>
-    <input type="range" id="iconSizeRange" class="size-range" min="10" max="160" step="5" value="100" aria-label="Icon size">
-    <span id="iconSizeReadout">100%</span>
-    <div class="iconbtn" id="iconSizeUp" role="button" tabindex="0" aria-label="Increase icon size" title="Larger icons">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
-    </div>
-  </div>
-  <div class="row-sub">One size for every screen: other screens follow it more gently (a bigger size on the computer is a little smaller on the phone).</div>
-  <button type="button" class="btn-action" id="resetScreenSize">Reset screen size</button>
-  </div>
-  <div class="spane" role="tabpanel" data-pane="wallpaper" hidden>
-  <div class="pop-label">Background pattern</div>
-  <div class="wp-row">
-    <div class="wp-swatch wp-dots" data-wp="dots" title="Dots"></div>
-    <div class="wp-swatch wp-aurora" data-wp="aurora" title="Aurora"></div>
-    <div class="wp-swatch wp-grid" data-wp="grid" title="Grid"></div>
-    <div class="wp-swatch wp-custom" data-wp="custom" title="Custom photo" id="wpCustomSwatch">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg>
-    </div>
-  </div>
-  <div class="pop-label">Wallpapers</div>
-  <div class="wp-gallery" id="wpGallery"></div>
-  <input type="file" id="wpPhotosInput" accept="image/*" multiple style="display:none">
-  <div class="cloud-note" id="wpGalleryNote"></div>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Video background</div><div class="row-sub" id="wpVideoSub">A short, looping clip works best</div></div>
-    <div class="wp-video-actions">
-      <button type="button" class="fit-select" id="wpVideoUse" style="display:none">Use</button>
-      <button type="button" class="fit-select" id="wpVideoBtn">Add…</button>
-      <button type="button" class="fit-select" id="wpVideoRemove" style="display:none">Remove</button>
+    <div class="modal-foot">
+      <button class="btn-sec" id="btnCancelMMNote">Cancel</button>
+      <button class="btn-prim" id="btnSaveMMNote">Add Entry</button>
     </div>
   </div>
-  <input type="file" id="wpVideoInput" accept="video/*" style="display:none">
-  <input type="file" id="wallpaperFileInput" accept="image/*" style="display:none">
-  <div class="fit-select-wrap" id="wallpaperFitRow" style="display:none">
-    <select id="wallpaperFitSelect" class="fit-select" aria-label="Background photo fit">
-      <option value="fill">Fill</option>
-      <option value="fit">Fit</option>
-      <option value="stretch">Stretch</option>
-      <option value="tile">Tile</option>
-      <option value="center">Center</option>
-      <option value="span">Span</option>
+</div>
+
+<!-- ── Panel Overlay ── -->
+<div class="panel-overlay" id="panelOverlay"></div>
+
+<!-- ── Todo Panel ── -->
+<div class="todo-panel" id="todoPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="9 12 11 14 15 10"/></svg>
+      Tasks
+    </div>
+    <button class="btn-map-nav" id="btnExportTasks" title="Export tasks to a new note" style="flex-shrink:0">Export to new note</button>
+    <button class="btn-add-task" id="btnNewTask" style="width:auto;padding:5px 12px;font-size:12px;gap:4px">+ New</button>
+    <button class="panel-close" id="btnTodoClose">×</button>
+  </div>
+  <div class="todo-stats">
+    <div class="ts-item"><span class="ts-val" id="tsTotalVal">0</span><span class="ts-lbl">Total</span></div>
+    <div class="ts-item"><span class="ts-val" id="tsDoneVal">0</span><span class="ts-lbl">Completed</span></div>
+    <div class="ts-item"><span class="ts-val" id="tsRemVal">0</span><span class="ts-lbl">Remaining</span></div>
+  </div>
+  <div class="todo-tabs">
+    <button class="todo-tab active" id="todoTabList">Tasks</button>
+    <button class="todo-tab" id="todoTabCal">Calendar</button>
+  </div>
+  <div class="todo-toolbar" id="todoSortBar">
+    <label style="font-size:11px;color:var(--txt3);flex-shrink:0">Sort by</label>
+    <select class="todo-sort-sel" id="todoSortSel">
+      <option value="due">Due date</option>
+      <option value="priority">Priority</option>
     </select>
-    <span class="fit-select-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></span>
   </div>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Change wallpaper automatically</div><div class="row-sub">Cycles through the pictures above</div></div>
-    <button type="button" class="switch" id="wpShowToggle" role="switch" aria-checked="false" aria-label="Change wallpaper automatically"></button>
+  <div id="todoListView" style="flex:1;overflow-y:auto">
+    <div id="todoTaskBody" style="padding:10px 14px"></div>
   </div>
-  <div id="wpShowOptions" style="display:none">
-    <div class="settings-row">
-      <div class="row-text"><div class="row-label">Change every</div></div>
-      <select id="wpShowInterval" class="fit-select" style="width:auto" aria-label="How often to change the wallpaper">
-        <option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
-        <option value="60">1 hour</option><option value="180">3 hours</option><option value="720">12 hours</option><option value="1440">1 day</option>
-      </select>
-    </div>
-    <div class="settings-row">
-      <div class="row-text"><div class="row-label">Use pictures from</div></div>
-      <select id="wpShowSource" class="fit-select" style="width:auto" aria-label="Which pictures to cycle through">
-        <option value="all">All</option><option value="builtin">Built-in only</option><option value="mine">My photos only</option>
-      </select>
-    </div>
-    <div class="settings-row">
-      <div class="row-text"><div class="row-label">Shuffle</div></div>
-      <button type="button" class="switch" id="wpShowShuffle" role="switch" aria-checked="false" aria-label="Shuffle order"></button>
-    </div>
-  </div>
-  </div>
-  <div class="spane" role="tabpanel" data-pane="layout" hidden>
-  <div class="pop-label" style="margin-top:16px">Logo &amp; search bar</div>
-  <div class="settings-row">
-    <div class="row-text">
-      <div class="row-label">Lock in place</div>
-      <div class="row-sub">Unlock to hide, remove, or replace</div>
-    </div>
-    <button type="button" class="switch on" id="chromeLockToggle" role="switch" aria-checked="true" aria-label="Lock logo and search bar in place"></button>
-  </div>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Show logo</div></div>
-    <button type="button" class="switch on" id="showLogoToggle" role="switch" aria-checked="true" aria-label="Show logo" disabled></button>
-  </div>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Show search bar</div></div>
-    <button type="button" class="switch on" id="showSearchToggle" role="switch" aria-checked="true" aria-label="Show search bar" disabled></button>
-  </div>
-  <div class="settings-subrow">
-    <button type="button" class="settings-btn-sm" id="changeLogoBtn" disabled>Change logo</button>
-    <button type="button" class="settings-btn-sm" id="resetLogoBtn" disabled style="display:none">Reset logo</button>
-  </div>
-  <input type="file" id="logoFileInput" accept="image/*" style="display:none">
-  </div>
-  <div class="spane" role="tabpanel" data-pane="note" hidden>
-  <div class="pop-label">Usernote</div>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Show usernote</div><div class="row-sub">A name or a favourite quote</div></div>
-    <button type="button" class="switch" id="noteShowToggle" role="switch" aria-checked="false" aria-label="Show usernote"></button>
-  </div>
-  <div class="note-field"><input type="text" id="userNoteInput" class="note-input" maxlength="50" placeholder="Your name, a favourite quote\u2026" autocomplete="off"><span id="userNoteCount" class="note-count">0/50</span></div>
-  <div class="pop-label">Where it appears</div>
-  <div class="note-place" id="notePlace">
-    <div class="np-row"><span class="np-name">Top bar</span><div class="np-seg"><button type="button" data-pos="top" data-align="left">Left</button><button type="button" data-pos="top" data-align="center">Center</button><button type="button" data-pos="top" data-align="right">Right</button></div></div>
-    <div class="np-row"><span class="np-name">Footer</span><div class="np-seg"><button type="button" data-pos="bottom" data-align="left">Left</button><button type="button" data-pos="bottom" data-align="center">Center</button><button type="button" data-pos="bottom" data-align="right">Right</button></div></div>
-  </div>
-  <div class="row-sub" id="notePlaceHint">Left starts right after the logo, or at the edge if the logo is hidden.</div>
-  </div>
-  <div class="spane" role="tabpanel" data-pane="more" hidden>
-  <div class="settings-row">
-    <div class="row-text"><div class="row-label">Fill in copied links</div><div class="row-sub">When adding a bookmark or web app</div></div>
-    <button type="button" class="switch" id="clipFillToggle" role="switch" aria-checked="true" aria-label="Fill in links from the clipboard"></button>
-  </div>
-  <div class="settings-row ext-promo" id="extPromo" hidden>
-    <div class="row-text"><div class="row-label">Browser extension</div><div class="row-sub">on369 on every new tab, and add the page you're on in one click.</div><div class="row-sub ext-promo-links" id="extPromoLinks"></div></div>
-  </div>
-  <button type="button" class="btn-action" id="replayGuideBtn">Replay the Getting Started guide</button>
-  <button type="button" class="btn-reset" id="resetDefaultsBtn">Reset to defaults</button>
-  </div>
-</div>
-
-<!-- Reset Confirmation -->
-<div class="overlay" id="resetConfirmOverlay">
-  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="resetConfirmTitle" aria-describedby="resetConfirmBody">
-    <h3 id="resetConfirmTitle">Reset settings to default?</h3>
-    <p class="confirm-text" id="resetConfirmBody">Theme, background, icon size, and the logo/search bar setup all go back to default. Your bookmarks, folders, and apps are not affected.</p>
-    <div class="modal-actions">
-      <button class="btn" id="resetConfirmCancel">Cancel</button>
-      <button class="btn danger" id="resetConfirmConfirm">Reset</button>
-    </div>
-  </div>
-</div>
-
-<div id="searchBar">
-  <div class="search-shell">
-    <div class="search-mode" id="searchMode">
-      <button type="button" class="mode-btn active" data-mode="app">App</button>
-      <button type="button" class="mode-btn" data-mode="web">Web</button>
-    </div>
-    <div class="engine-picker" id="enginePicker"></div>
-    <div class="search-input-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
-      <input type="text" id="searchInput" placeholder="Search your webtop…" autocomplete="off">
-    </div>
-    <div class="iconbtn" id="searchGo" role="button" tabindex="0" title="Search" aria-label="Run search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-    </div>
-  </div>
-</div>
-
-<div id="webtop" role="main" aria-label="Webtop">
-  <div id="gridLayer" role="group" aria-label="Webtop icons">
-    <div id="rubberband" class="rubberband-box"></div>
-  </div>
-</div>
-
-<div id="emptyHint"></div>
-
-<div id="status" aria-live="polite">0 items</div>
-<div id="userNoteFoot" class="user-note-foot" style="display:none"></div>
-
-<div id="windowLayer"></div>
-<div id="taskbar" role="toolbar" aria-label="Open windows"></div>
-
-<div id="fab" role="button" tabindex="0" title="Add\u2026" aria-label="Add a bookmark, folder, app or widget">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
-</div>
-
-<!-- Add / Edit Bookmark Modal -->
-<div class="overlay" id="itemOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
-    <h3 id="itemModalTitle">New bookmark</h3>
-    <div class="field" id="labelField">
-      <label for="itemLabel">Name</label>
-      <input type="text" id="itemLabel" placeholder="e.g. GitHub" autocomplete="off">
-    </div>
-    <div class="field" id="urlField">
-      <label for="itemUrl">URL</label>
-      <div class="url-row">
-        <input type="url" id="itemUrl" placeholder="https://example.com" autocomplete="off">
-        <button type="button" class="btn" id="urlPaste" title="Paste a link from your clipboard">Paste</button>
+  <div id="todoCalView" style="flex:1;overflow-y:auto;display:none">
+    <div class="todo-cal-wrap">
+      <div class="todo-cal-header">
+        <button class="todo-cal-nav" id="todoCalPrev">&#8249;</button>
+        <span class="todo-cal-month" id="todoCalMonthLabel"></span>
+        <button class="todo-cal-nav" id="todoCalNext">&#8250;</button>
       </div>
-      <div class="clip-hint" id="clipHint" style="display:none"><span id="clipHintText"></span><button type="button" id="clipClear">Clear</button></div>
+      <div class="todo-cal-grid" id="todoCalGrid"></div>
+      <div class="todo-cal-tasks">
+        <div class="tct-title">Tasks on selected day</div>
+        <div id="todoCalTaskList"></div>
+      </div>
     </div>
-    <div class="field" id="colorField">
-      <label id="colorFieldLabel">Color</label>
-      <div class="colorpicks" id="colorPicks" role="group" aria-labelledby="colorFieldLabel"></div>
+  </div>
+</div>
+
+<!-- ── MAP Panel ── -->
+<div class="map-panel" id="mapPanel">
+  <div class="panel-hdr">
+    <div class="panel-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+      My Achievement Path (MAPs)
     </div>
-    <div class="field" id="iconField">
-      <label id="iconFieldLabel">Icon</label>
-      <div class="icon-choice" role="group" aria-labelledby="iconFieldLabel">
-        <div class="icon-preview" id="iconPreview" aria-hidden="true"></div>
-        <div class="icon-choice-controls">
-          <div class="icon-kind" id="iconKindSeg">
-            <button type="button" data-kind="auto">Automatic</button>
-            <button type="button" data-kind="emoji">Emoji</button>
-            <button type="button" data-kind="image">Image</button>
-          </div>
-          <div id="iconEmojiRow" hidden>
-            <input type="text" id="iconEmojiInput" placeholder="Type or paste an emoji" autocomplete="off" aria-label="Emoji for this icon">
-            <div class="emoji-grid" id="emojiGrid"></div>
-          </div>
-          <div id="iconImageRow" hidden>
-            <label class="btn" for="iconFile">Choose image…</label>
-            <input type="file" id="iconFile" accept="image/*" hidden>
-            <span class="icon-file-hint" id="iconFileHint"></span>
-          </div>
+    <button class="panel-close" id="btnMapClose">×</button>
+  </div>
+  <!-- List view -->
+  <div id="mapListView" style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div style="padding:10px 14px;border-bottom:1px solid var(--border);flex-shrink:0">
+      <button class="btn-add-task" id="btnNewMap">+ New MAP</button>
+    </div>
+    <div class="map-list" id="mapListBody"></div>
+  </div>
+  <!-- Detail view -->
+  <div id="mapDetailView" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+    <div class="map-detail-hdr">
+      <button class="btn-map-nav" id="btnMapBack">&#8592; MAPs</button>
+      <input class="map-detail-title-inp" id="mapDetailTitle" placeholder="MAP title (uses Vision if blank)…" autocomplete="off">
+      <button class="btn-map-nav" id="btnMapExportNote" title="Export MAP to a new note" style="flex-shrink:0">Export to new note</button>
+      <button class="btn-prim" id="btnMapSaveHdr" style="padding:5px 13px;font-size:12px;white-space:nowrap;flex-shrink:0">Save</button>
+      <button class="btn-dng" id="btnMapDeleteHdr" style="padding:5px 9px;font-size:12px;display:none;flex-shrink:0" title="Delete MAP">🗑</button>
+    </div>
+    <div style="flex:1;overflow-y:auto">
+      <table class="map-table">
+        <tbody>
+          <tr>
+            <td class="mt-field"><div class="mt-field-inner">Vision<button class="mt-info-btn" data-tip="vision" type="button">?</button></div></td>
+            <td class="mt-content"><div class="mt-content-editable" id="mdVision" contenteditable="true" data-ph="The desired outcome…"></div></td>
+          </tr>
+          <tr>
+            <td class="mt-field"><div class="mt-field-inner">Mission<button class="mt-info-btn" data-tip="mission" type="button">?</button></div></td>
+            <td class="mt-content"><div class="mt-content-editable" id="mdMission" contenteditable="true" data-ph="Your strategy…"></div></td>
+          </tr>
+          <tr>
+            <td class="mt-field"><div class="mt-field-inner">Action Plan<button class="mt-info-btn" data-tip="actionPlan" type="button">?</button></div></td>
+            <td class="mt-content">
+              <div id="mdActionPlan"></div>
+              <div class="ap-todo-toggle">
+                <div class="ap-todo-cb checked" id="mdAddToTodo" data-state="1">
+                  <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <span>Add Action Plan items to Todo</span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mt-field"><div class="mt-field-inner">Deadline<button class="mt-info-btn" data-tip="deadline" type="button">?</button></div></td>
+            <td class="mt-content"><input type="datetime-local" class="tf-inp" id="mdDeadline" style="padding:6px 8px;font-size:12.5px" step="60"></td>
+          </tr>
+          <tr>
+            <td class="mt-field" style="background:var(--surface)"><div class="mt-field-inner">Progress<button class="mt-info-btn" data-tip="progress" type="button">?</button></div></td>
+            <td class="mt-content" style="background:var(--surface)">
+              <div class="mt-progress-display" id="mdProgressPct">0%</div>
+              <div class="mt-progress-bar-wrap"><div class="mt-progress-bar" id="mdProgressBar" style="width:0%"></div></div>
+            </td>
+          </tr>
+          <tr>
+            <td class="mt-field" style="background:var(--surface)"><div class="mt-field-inner">Status<button class="mt-info-btn" data-tip="status" type="button">?</button></div></td>
+            <td class="mt-content" style="background:var(--surface)"><div class="mt-status-display mc-status-ns" id="mdStatusTxt">Not Started</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="map-detail-foot">
+      <button class="btn-dng" id="btnMapDelete" style="padding:8px 14px;display:none">Delete</button>
+      <button class="btn-prim" id="btnMapSave" style="flex:1">Save MAP</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Add Task Modal ── -->
+<div class="overlay" id="tcTaskModal">
+  <div class="modal">
+    <div class="modal-title" id="tcModalTitle">Add Task</div>
+
+    <!-- Single task: editable title -->
+    <div id="tcSingleMode" style="margin-bottom:14px">
+      <div class="tc-title-edit" id="tcTitle" contenteditable="true" spellcheck="false" data-ph="Task title…"></div>
+    </div>
+
+    <!-- Batch tasks: list with checkboxes -->
+    <div id="tcBatchMode" style="display:none;margin-bottom:10px">
+      <div class="tc-batch-list" id="tcBatchList"></div>
+      <div style="font-size:11.5px;color:var(--txt3);margin-top:5px" id="tcBatchCount"></div>
+    </div>
+
+    <!-- Priority pills -->
+    <div class="tf-row" style="margin-bottom:10px">
+      <label class="tf-label">Priority</label>
+      <div class="prio-pills" id="tcPrioPills">
+        <button class="prio-pill" data-prio="critical" type="button">Critical</button>
+        <button class="prio-pill" data-prio="important" type="button">Important</button>
+        <button class="prio-pill pp-active-normal" data-prio="normal" type="button">Normal</button>
+        <button class="prio-pill" data-prio="someday" type="button">Someday</button>
+      </div>
+      <input type="hidden" id="tcPriority" value="normal">
+    </div>
+
+    <!-- Date / Time -->
+    <div class="tf-row-2" style="margin-bottom:18px">
+      <div class="tf-row"><label class="tf-label">Due date</label><input class="tf-inp" id="tcDueDate" type="date"></div>
+      <div class="tf-row"><label class="tf-label">Due time</label><input class="tf-inp" id="tcDueTime" type="time"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn-sec" id="btnCancelTask">Cancel</button>
+      <button class="btn-prim" id="btnSaveTask">Add Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Field Tooltip ── -->
+<div class="field-tooltip" id="fieldTooltip"></div>
+
+<!-- ── Delete Modal ── -->
+<div class="overlay" id="delModal">
+  <div class="modal">
+    <div class="modal-title">Delete forever?</div>
+    <div class="modal-desc">This will permanently delete the note. This action cannot be undone.</div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelDel">Cancel</button>
+      <button class="btn-dng" id="confirmDel">Delete Forever</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Bulk Delete Modal (permanent, from Trash) ── -->
+<div class="overlay" id="bulkDelModal">
+  <div class="modal">
+    <div class="modal-title">Delete forever?</div>
+    <div class="modal-desc" id="bulkDelDesc">This action cannot be undone.</div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelBulkDel">Cancel</button>
+      <button class="btn-dng" id="confirmBulkDel">Delete Forever</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Import Modal ── -->
+<div class="overlay" id="impModal">
+  <div class="modal">
+    <div class="modal-title">Import notes</div>
+    <div class="modal-desc">Drop a file or click the zone below. Supported formats: Markdown, Plain Text, PDF, Word (.docx). To import many notes at once, use a <strong>.zip</strong> or a whole <strong>folder</strong> of Markdown files — subfolders are recreated as folders in the app.</div>
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-ico">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <p>Drop file here or click to browse</p>
+      <small>Supports .md · .txt · .pdf · .docx · .doc · .zip (bulk)</small>
+    </div>
+    <input type="file" id="fileInp" accept=".md,.txt,.pdf,.doc,.docx,.zip" style="display:none">
+    <button class="btn-sec" id="btnPickFolder" style="margin-top:10px;width:100%">Import a folder…</button>
+    <input type="file" id="folderInp" webkitdirectory multiple style="display:none">
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelImp">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Folder Editor Modal (create / edit) ── -->
+<div class="overlay" id="folderModal">
+  <div class="modal">
+    <div class="modal-title" id="folderModalTitle">New Folder</div>
+    <div class="field-label">Name</div>
+    <input class="modal-inp" id="folderNameInp" type="text" placeholder="Folder name…" maxlength="60" autocomplete="off">
+    <div class="field-label">Color</div>
+    <div class="color-swatches" id="folderColorSwatches"></div>
+    <div class="field-label">Icon</div>
+    <div class="icon-grid" id="folderIconGrid"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelFolderModal">Cancel</button>
+      <button class="btn-prim" id="saveFolderModal">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Move To Folder Modal ── -->
+<div class="overlay" id="moveModal">
+  <div class="modal">
+    <div class="modal-title" id="moveModalTitle">Move to folder</div>
+    <div class="modal-desc" id="moveModalDesc">Choose a destination.</div>
+    <div class="move-tree" id="moveTree"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelMove">Cancel</button>
+      <button class="btn-prim" id="confirmMove">Move</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Folder Delete Modal (safety) ── -->
+<div class="overlay" id="folderDelModal">
+  <div class="modal">
+    <div class="modal-title" id="folderDelTitle">Delete folder?</div>
+    <div class="modal-desc" id="folderDelDesc">This folder contains notes and/or subfolders. What would you like to do?</div>
+    <div id="folderDelOptions">
+      <div class="del-option" id="optMoveContents">
+        <div class="del-option-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="11" x2="16" y2="11"/><polyline points="14 9 16 11 14 13"/></svg>
+        </div>
+        <div class="del-option-text">
+          <strong>Move contents to another folder</strong>
+          <span>Choose where its notes and subfolders should go, then this folder is removed.</span>
+        </div>
+      </div>
+      <div class="del-option danger" id="optDeleteContents">
+        <div class="del-option-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </div>
+        <div class="del-option-text">
+          <strong>Delete folder &amp; subfolders</strong>
+          <span>The folder structure is removed permanently. Notes inside are moved to Trash and stay recoverable for 30 days.</span>
         </div>
       </div>
     </div>
-    <div class="modal-actions">
-      <button class="btn" id="itemCancel">Cancel</button>
-      <button class="btn primary" id="itemSave">Save</button>
+    <div class="modal-foot">
+      <button class="btn-sec" id="cancelFolderDel">Cancel</button>
     </div>
   </div>
 </div>
 
-<!-- App Picker Modal -->
-<div class="overlay" id="appPickerOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="appPickerTitle">
-    <h3 id="appPickerTitle">Add On369 Utility App</h3>
-    <div id="appPickerList"></div>
-    <div class="modal-actions">
-      <button class="btn" id="appPickerCancel">Cancel</button>
+<!-- ── Folder Context Menu ── -->
+<div class="ctx-menu" id="folderCtxMenu">
+  <div class="ctx-item" data-fctx="newNote">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+    New Note
+  </div>
+  <div class="ctx-item" data-fctx="newFolder">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h3.5l1.5 2H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="10.5" x2="12" y2="14.5"/><line x1="10" y1="12.5" x2="14" y2="12.5"/></svg>
+    New Folder
+  </div>
+  <div class="ctx-item" data-fctx="rename">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Rename
+  </div>
+  <div class="ctx-item" data-fctx="move">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="10" x2="12" y2="16"/><polyline points="9 13 12 10 15 13"/></svg>
+    Move Folder
+  </div>
+  <div class="ctx-item" data-fctx="appearance">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C22 6.012 17.5 2 12 2z"/></svg>
+    Color &amp; Icon
+  </div>
+  <div class="ctx-item" data-fctx="pin">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1v3.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24z"/></svg>
+    <span id="folderCtxPinLabel">Pin to Favorites</span>
+  </div>
+  <div class="ctx-item" data-fctx="exportZip">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export as ZIP
+  </div>
+  <div class="ctx-item" data-vctx="folderToVault">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>Move to Vault</span>
+  </div>
+  <div class="ctx-item" data-vctx="folderFromVault" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+    <span>Restore from Vault</span>
+  </div>
+  <div class="ctx-item" data-fctx="delete" style="color:var(--red)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    Delete Folder
+  </div>
+</div>
+
+<!-- ── Note Context Menu ── -->
+<div class="ctx-menu" id="noteCtxMenu">
+  <div class="ctx-item" data-nctx="open">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+    Open
+  </div>
+  <div class="ctx-item" data-nctx="favorite">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span id="noteCtxFavLabel">Add to Favorites</span>
+  </div>
+  <div class="ctx-item" data-nctx="rename">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Rename
+  </div>
+  <div class="ctx-item" data-nctx="duplicate">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    Duplicate
+  </div>
+  <div class="ctx-item" data-nctx="move">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><line x1="12" y1="10" x2="12" y2="16"/><polyline points="9 13 12 10 15 13"/></svg>
+    Move
+  </div>
+  <div class="ctx-item ctx-sub" data-nctx="exportSub">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export
+    <svg class="ctx-sub-arrow" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+  <div class="ctx-item" data-nctx="archive">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5" rx="1"/><path d="M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+    <span id="noteCtxArchiveLabel">Archive</span>
+  </div>
+  <div class="ctx-item" data-nctx="restore" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+    Restore
+  </div>
+  <div class="ctx-item" data-nctx="select">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    Select Multiple…
+  </div>
+  <div class="ctx-item" data-vctx="noteToVault">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>Move to Vault</span>
+  </div>
+  <div class="ctx-item" data-vctx="noteFromVault" style="display:none">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+    <span>Restore from Vault</span>
+  </div>
+  <div class="ctx-item" data-nctx="delete" style="color:var(--red)">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    <span id="noteCtxDeleteLabel">Delete</span>
+  </div>
+</div>
+<div class="ctx-submenu" id="noteCtxExportMenu">
+  <div class="ctx-item" data-fmt="md"><span class="ext-badge">MD</span>Markdown</div>
+  <div class="ctx-item" data-fmt="txt"><span class="ext-badge">TXT</span>Plain Text</div>
+  <div class="ctx-item" data-fmt="pdf"><span class="ext-badge">PDF</span>PDF Document</div>
+  <div class="ctx-item" data-fmt="doc"><span class="ext-badge">DOC</span>Word Document</div>
+</div>
+
+<!-- ── Vault Modals ── -->
+<div class="overlay" id="vaultSetupModal">
+  <div class="modal">
+    <div class="modal-title">Set up your Vault</div>
+    <div class="v-warn">⚠ Your Vault password protects your hidden notes and folders. If you forget your password, you can recover access using your recovery question. <strong>If you forget both your password and recovery answer, your Vault contents cannot be recovered.</strong></div>
+    <div class="field-label">Vault Password</div>
+    <input class="v-modal-inp" id="vSetupPw1" type="password" autocomplete="new-password" placeholder="Enter a strong password">
+    <div class="field-label">Confirm Password</div>
+    <input class="v-modal-inp" id="vSetupPw2" type="password" autocomplete="new-password" placeholder="Re-enter password">
+    <div class="field-label">Recovery Question</div>
+    <input class="v-modal-inp" id="vSetupQ" type="text" maxlength="120" placeholder="e.g. What was your first pet's name?">
+    <div class="field-label">Recovery Answer</div>
+    <input class="v-modal-inp" id="vSetupA" type="text" maxlength="120" placeholder="Answer (case-insensitive)">
+    <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--txt2);margin:6px 0 10px"><input type="checkbox" id="vSetupAck" style="margin-top:3px"> I understand that forgetting both my password and recovery answer will permanently lock me out of my Vault.</label>
+    <div class="v-err" id="vSetupErr"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="vSetupCancel">Cancel</button>
+      <button class="btn-prim" id="vSetupSave">Create Vault</button>
     </div>
   </div>
 </div>
 
-<!-- Bookmark Import -->
-<input type="file" id="bookmarkImportInput" accept=".html,.htm,text/html" style="display:none">
-<div class="overlay" id="importOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
-    <h3 id="importModalTitle">Import bookmarks</h3>
-    <div id="importSummary" class="import-summary"></div>
-    <div class="field">
-      <label for="importFolderName">Import into a new folder named</label>
-      <input type="text" id="importFolderName" autocomplete="off">
-    </div>
-    <div class="modal-actions">
-      <button class="btn" id="importCancel">Cancel</button>
-      <button class="btn primary" id="importConfirm">Import</button>
+<div class="overlay" id="vaultUnlockModal">
+  <div class="modal">
+    <div class="modal-title">🔒 Unlock Vault</div>
+    <div class="modal-desc">Enter your Vault password to access hidden notes and folders.</div>
+    <input class="v-modal-inp" id="vUnlockPw" type="password" autocomplete="current-password" placeholder="Vault password">
+    <div class="v-err" id="vUnlockErr"></div>
+    <div class="modal-foot">
+      <button class="v-link" id="vForgotBtn">Forgot Password?</button>
+      <div style="flex:1"></div>
+      <button class="btn-sec" id="vUnlockCancel">Cancel</button>
+      <button class="btn-prim" id="vUnlockGo">Unlock</button>
     </div>
   </div>
 </div>
 
-<!-- Folder View -->
-<div id="folderOverlay">
-  <div id="folderPanel" role="dialog" aria-modal="true" aria-labelledby="folderTitle">
-    <div id="folderHeader">
-      <div class="folder-head-left">
-        <div class="iconbtn" id="folderBack" role="button" tabindex="0" aria-label="Back to previous folder" title="Back" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
-        </div>
-        <h3 id="folderTitle"></h3>
+<div class="overlay" id="vaultRecoverModal">
+  <div class="modal">
+    <div class="modal-title">Recover Vault Access</div>
+    <div class="modal-desc" id="vRecoverQ">Recovery question</div>
+    <input class="v-modal-inp" id="vRecoverA" type="text" placeholder="Your answer">
+    <div class="field-label">New Password</div>
+    <input class="v-modal-inp" id="vRecoverPw1" type="password" autocomplete="new-password" placeholder="New password">
+    <div class="field-label">Confirm New Password</div>
+    <input class="v-modal-inp" id="vRecoverPw2" type="password" autocomplete="new-password" placeholder="Confirm new password">
+    <div class="v-err" id="vRecoverErr"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="vRecoverCancel">Cancel</button>
+      <button class="btn-prim" id="vRecoverGo">Reset Password</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="vaultSettingsModal">
+  <div class="modal">
+    <div class="modal-title">Vault Settings</div>
+    <div class="modal-desc">Manage your Vault credentials.</div>
+    <div class="v-row" style="flex-direction:column;align-items:stretch;gap:6px">
+      <button class="btn-sec" id="vSetChangePw">Change Password</button>
+      <button class="btn-sec" id="vSetChangeQ">Change Recovery Question &amp; Answer</button>
+      <button class="btn-dng" id="vSetLockNow">🔒 Lock Vault Now</button>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="vSetClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="vaultChangePwModal">
+  <div class="modal">
+    <div class="modal-title">Change Vault Password</div>
+    <div class="field-label">Current Password</div>
+    <input class="v-modal-inp" id="vCpCur" type="password" autocomplete="current-password">
+    <div class="field-label">New Password</div>
+    <input class="v-modal-inp" id="vCpNew1" type="password" autocomplete="new-password">
+    <div class="field-label">Confirm New Password</div>
+    <input class="v-modal-inp" id="vCpNew2" type="password" autocomplete="new-password">
+    <div class="v-err" id="vCpErr"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="vCpCancel">Cancel</button>
+      <button class="btn-prim" id="vCpSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="vaultChangeQModal">
+  <div class="modal">
+    <div class="modal-title">Change Recovery Question</div>
+    <div class="field-label">Current Password</div>
+    <input class="v-modal-inp" id="vCqCur" type="password" autocomplete="current-password">
+    <div class="field-label">New Recovery Question</div>
+    <input class="v-modal-inp" id="vCqQ" type="text" maxlength="120">
+    <div class="field-label">New Recovery Answer</div>
+    <input class="v-modal-inp" id="vCqA" type="text" maxlength="120">
+    <div class="v-err" id="vCqErr"></div>
+    <div class="modal-foot">
+      <button class="btn-sec" id="vCqCancel">Cancel</button>
+      <button class="btn-prim" id="vCqSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Table panel ── -->
+<div class="tbl-panel" id="tblPanel">
+  <div class="calc-hdr">
+    <span class="calc-title">Insert Table</span>
+    <button class="calc-x" id="tblClose">×</button>
+  </div>
+  <div class="tbl-grid-wrap">
+    <div class="tbl-grid-label" id="tblLabel">Hover to select size</div>
+    <div class="tbl-grid" id="tblGrid"></div>
+  </div>
+  <div class="tbl-manual">
+    <div class="tbl-row">
+      <label>Rows</label>
+      <input type="number" class="tbl-inp" id="tblRows" value="3" min="1" max="50">
+      <label style="min-width:auto;margin-left:6px">Cols</label>
+      <input type="number" class="tbl-inp" id="tblCols" value="3" min="1" max="20">
+    </div>
+    <div class="tbl-row">
+      <label>Row height (px)</label>
+      <input type="number" class="tbl-inp" id="tblRowH" placeholder="auto" min="20" max="500">
+    </div>
+    <div class="tbl-row">
+      <label>Col width (px)</label>
+      <input type="number" class="tbl-inp" id="tblColW" placeholder="auto" min="40" max="500">
+    </div>
+  </div>
+  <div class="tbl-foot">
+    <button class="ci-btn ci-res" id="tblInsert" style="width:100%">Insert Table</button>
+  </div>
+</div>
+
+<!-- ── Calculator panel ── -->
+<div class="calc-panel" id="calcPanel">
+  <div class="calc-hdr">
+    <span class="calc-title">Calculator</span>
+    <button class="calc-x" id="calcClose">×</button>
+  </div>
+  <div class="calc-disp">
+    <div class="calc-expr" id="calcExpr"></div>
+    <div class="calc-val"  id="calcVal">0</div>
+  </div>
+  <div class="calc-grid">
+    <button class="ck-fn" data-ck="C">C</button>
+    <button class="ck-fn" data-ck="%">%</button>
+    <button class="ck-fn" data-ck="backspace">⌫</button>
+    <button class="ck-op" data-ck="/">÷</button>
+
+    <button data-ck="7">7</button>
+    <button data-ck="8">8</button>
+    <button data-ck="9">9</button>
+    <button class="ck-op" data-ck="*">×</button>
+
+    <button data-ck="4">4</button>
+    <button data-ck="5">5</button>
+    <button data-ck="6">6</button>
+    <button class="ck-op" data-ck="-">−</button>
+
+    <button data-ck="1">1</button>
+    <button data-ck="2">2</button>
+    <button data-ck="3">3</button>
+    <button class="ck-op" data-ck="+">+</button>
+
+    <button class="ck-zero" data-ck="0">0</button>
+    <button data-ck=".">.</button>
+    <button class="ck-eq"  data-ck="=">=</button>
+  </div>
+  <div class="calc-ins">
+    <button class="ci-btn"        id="ciExpr">Insert expression</button>
+    <button class="ci-btn ci-res" id="ciRes">Insert result</button>
+  </div>
+</div>
+
+<!-- ── Calendar panel ── -->
+<div class="cal-panel" id="calPanel">
+  <div class="calc-hdr">
+    <span class="calc-title">Calendar</span>
+    <button class="calc-x" id="calClose">×</button>
+  </div>
+  <div class="cal-nav">
+    <button class="cal-nav-btn" id="calPrev">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="cal-nav-mid">
+      <div class="cal-dropdowns">
+        <select class="cal-drop" id="calMonthSel">
+          <option value="0">January</option>
+          <option value="1">February</option>
+          <option value="2">March</option>
+          <option value="3">April</option>
+          <option value="4">May</option>
+          <option value="5">June</option>
+          <option value="6">July</option>
+          <option value="7">August</option>
+          <option value="8">September</option>
+          <option value="9">October</option>
+          <option value="10">November</option>
+          <option value="11">December</option>
+        </select>
+        <select class="cal-drop" id="calYearSel"></select>
       </div>
-      <div class="iconbtn" id="folderClose" role="button" tabindex="0" aria-label="Close folder">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-      </div>
+      <button class="cal-today-btn" id="calToday">Today</button>
     </div>
-    <div id="folderBody">
-      <div id="rubberbandFolder" class="rubberband-box"></div>
-    </div>
+    <button class="cal-nav-btn" id="calNext">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+  <div class="cal-week-hdr">
+    <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span>
+    <span class="cal-wknd-hdr">Sa</span><span class="cal-wknd-hdr">Su</span>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-sel-disp" id="calSelDisp">No date selected</div>
+  <div class="calc-ins">
+    <button class="ci-btn"        id="calInsShort">Insert date</button>
+    <button class="ci-btn ci-res" id="calInsFull">Insert full date</button>
   </div>
 </div>
 
-<!-- Delete Confirmation -->
-<div class="overlay" id="deleteConfirmOverlay">
-  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmBody">
-    <h3 id="deleteConfirmTitle">Delete item?</h3>
-    <p class="confirm-text" id="deleteConfirmBody">This can't be undone.</p>
-    <div class="modal-actions">
-      <button class="btn" id="deleteConfirmCancel">Cancel</button>
-      <button class="btn danger" id="deleteConfirmConfirm">Delete</button>
-    </div>
+<!-- ── Toast container ── -->
+<div class="toasts" id="toasts"></div>
+
+<!-- ── Recovery Modal: shown when storage validation fails at startup.
+     Autosave is disabled while this is visible. ── -->
+<div id="recoveryModal">
+  <div class="rec-box">
+    <div class="rec-ico">🛡️</div>
+    <div class="rec-title">Pencraft — Recovery Mode</div>
+    <div class="rec-sub">Something went wrong loading your notebook.<br>Your data is safe. Choose how to proceed.</div>
+    <div class="rec-reason" id="recReason">Loading…</div>
+
+    <div class="rec-section">Restore Options</div>
+    <button class="rec-btn prim" id="recBtnSnapshot">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-.02-3.33"/></svg>
+      <span>Restore Latest Snapshot<span class="rec-btn-desc" id="recSnapshotDesc">…</span></span>
+    </button>
+    <button class="rec-btn" id="recBtnPrevSnapshot" style="display:none">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Restore Previous Snapshot<span class="rec-btn-desc" id="recPrevSnapshotDesc">…</span></span>
+    </button>
+    <button class="rec-btn" id="recBtnLocalStorage">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <span>Restore Emergency Backup<span class="rec-btn-desc" id="recLocalStorageDesc">…</span></span>
+    </button>
+
+    <div class="rec-section">Advanced</div>
+    <button class="rec-btn" id="recBtnRetry">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-8.51"/></svg>
+      <span>Retry Loading<span class="rec-btn-desc">Attempt to read from storage again</span></span>
+    </button>
+    <button class="rec-btn" id="recBtnDiag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Export Diagnostics<span class="rec-btn-desc">Download a report to share with support</span></span>
+    </button>
+    <button class="rec-btn" id="recBtnFresh" style="margin-top:8px;border-color:var(--red);color:var(--red)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Start Fresh (danger)<span class="rec-btn-desc">Only if you are certain this is a new install</span></span>
+    </button>
+
+    <div class="rec-footer" id="recFooter">Autosave is disabled in Recovery Mode.</div>
   </div>
 </div>
 
-<!-- Move To Picker -->
-<div class="overlay" id="movePickerOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="movePickerTitle">
-    <h3 id="movePickerTitle">Move to…</h3>
-    <div id="movePickerList"></div>
-    <div class="modal-actions">
-      <button class="btn" id="movePickerCancel">Cancel</button>
-    </div>
-  </div>
-</div>
-<script src="js/core/config.js?v=32"></script>
-<script src="js/core/event-bus.js?v=32"></script>
-<script src="js/core/app-manager.js?v=32"></script>
-<script src="js/models/items.js?v=32"></script>
-<script src="js/data/store.js?v=32"></script>
-<script src="js/data/app-catalog.js?v=32"></script>
-<script src="js/state/state.js?v=32"></script>
-<script src="js/state/persistence.js?v=32"></script>
-<script src="js/state/undo.js?v=32"></script>
-<script src="js/state/bootstrap.js?v=32"></script>
-<script src="js/ui/dom-refs.js?v=32"></script>
-<script src="js/ui/fonts.js?v=32"></script>
-<script src="js/ui/appearance.js?v=32"></script>
-<script src="js/services/media-store.js?v=32"></script>
-<script src="js/ui/wallpapers.js?v=32"></script>
-<script src="js/ui/clock-calendar.js?v=32"></script>
-<script src="js/ui/glyphs.js?v=32"></script>
-<script src="js/webtop/grid.js?v=32"></script>
-<script src="js/services/web-app-enrichment.js?v=32"></script>
-<script src="js/webtop/render.js?v=32"></script>
-<script src="js/webtop/widgets.js?v=32"></script>
-<script src="js/webtop/clock-widgets.js?v=32"></script>
-<script src="js/webtop/recents-widget.js?v=32"></script>
-<script src="js/webtop/tile-widgets.js?v=32"></script>
-<script src="js/webtop/private-webtops.js?v=32"></script>
-<script src="js/webtop/webtops.js?v=32"></script>
-<script src="js/webtop/boards.js?v=32"></script>
-<script src="js/webtop/market-tiles.js?v=32"></script>
-<script src="js/webtop/selection.js?v=32"></script>
-<script src="js/webtop/clipboard.js?v=32"></script>
-<script src="js/webtop/move-to-folder.js?v=32"></script>
-<script src="js/webtop/icon-events.js?v=32"></script>
-<script src="js/webtop/delete.js?v=32"></script>
-<script src="js/webtop/rubber-band.js?v=32"></script>
-<script src="js/webtop/context-menus.js?v=32"></script>
-<script src="js/ui/confirm-dialog.js?v=32"></script>
-<script src="js/ui/banners.js?v=32"></script>
-<script src="js/ui/popups.js?v=32"></script>
-<script src="js/ui/user-note.js?v=32"></script>
-<script src="js/ui/webapp-picker.js?v=32"></script>
-<script src="js/ui/modals.js?v=32"></script>
-<script src="js/services/clipboard-url.js?v=32"></script>
-<script src="js/services/extension-promo.js?v=32"></script>
-<script src="js/services/tab-groups.js?v=32"></script>
-<script src="js/services/weather.js?v=32"></script>
-<script src="js/windows/window-manager.js?v=32"></script>
-<script src="js/ui/app-picker.js?v=32"></script>
-<script src="js/ui/command-palette.js?v=32"></script>
-<script src="js/services/bookmark-import.js?v=32"></script>
-<script src="js/services/bookmark-export.js?v=32"></script>
-<script src="js/apps/calculator.js?v=32"></script>
-<script src="js/apps/notes.js?v=32"></script>
-<script src="js/apps/todo.js?v=32"></script>
-<script src="js/apps/clock.js?v=32"></script>
-<script src="js/apps/calendar.js?v=32"></script>
-<script src="js/apps/link-checker.js?v=32"></script>
-<script src="js/apps/getting-started.js?v=32"></script>
-<script src="js/ui/search-bar.js?v=32"></script>
-<script src="js/ui/touch-long-press.js?v=32"></script>
-<script src="js/services/backup-crypto.js?v=32"></script>
-<script src="js/services/cloud-backup.js?v=32"></script>
-<script src="js/services/file-backup.js?v=32"></script>
-<script src="js/services/backup-reminder.js?v=32"></script>
-<script src="js/services/share-target.js?v=32"></script>
-<script src="js/services/usage.js?v=32"></script>
-<script src="js/services/markdown.js?v=32"></script>
-<script src="js/services/reminders.js?v=32"></script>
-<script src="js/main.js?v=32"></script>
+<!-- ── Storage health banner: persistent warning for non-critical issues ── -->
+<div id="storageHealthBanner"></div>
+
+
+
+<!-- App code is split into ordered modules: see js/manifest.js and docs/ARCHITECTURE.md -->
+<script src="js/manifest.js"></script>
+<script src="js/boot.js"></script>
+
 <script>
-  // Offline support + installability (see sw.js). Skipped on file:// where service workers can't run.
-  if("serviceWorker" in navigator && location.protocol !== "file:"){
-    window.addEventListener("load", ()=>{
-      navigator.serviceWorker.register("sw.js").catch(err=> console.warn("on369: service worker not registered", err));
-    });
-  }
+	if ("serviceWorker" in navigator) {
+	  window.addEventListener("load", () => {
+		navigator.serviceWorker.register("./sw.js")
+		  .then(() => { console.log("Service Worker Registered"); })
+		  .catch((err) => { console.error("Service Worker Failed", err); });
+  });
+}
 </script>
 </body>
 </html>

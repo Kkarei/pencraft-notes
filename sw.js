@@ -1,59 +1,93 @@
-const CACHE_NAME = "on369-v32";   // bump with each release so old files are dropped
+/* Pencraft service worker
+   - The file list comes from js/manifest.js (single source of truth, shared with js/boot.js).
+   - The cache name includes the manifest version: bump `version` there on every deploy.
+     Because JS now lives in separate files served cache-first, an unchanged cache name would
+     keep serving stale code forever. A new version installs a fresh cache and deletes the old. */
+importScripts("./js/manifest.js");
 
-const APP_SHELL = [
+const M = self.PENCRAFT_MANIFEST;
+const CACHE_NAME = "pencraft-" + M.version;
+
+const FILES_TO_CACHE = [
   "./",
-  "index.html",
-  "manifest.json",
-  "icons/icon-192.png",
-  "icons/icon-512.png"
+  "./index.html",
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./js/manifest.js",
+  "./js/boot.js",
+  ...M.css.map((f) => "./" + f),
+  ...M.js.map((f) => "./" + f)
 ];
 
-// Install: pre-cache the shell. A single missing file must not abort the whole install.
+// Install
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      Promise.all(APP_SHELL.map(url => cache.add(url).catch(() => {})))
-    )
+    caches.open(CACHE_NAME).then((cache) => {
+      return cache.addAll(FILES_TO_CACHE);
+    })
   );
 });
 
-// Activate: remove caches from earlier releases, then take control of open tabs.
+// Activate
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+    Promise.all([
+      self.clients.claim(),
+      caches.keys().then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+    ])
   );
 });
 
-// Fetch: network first, cache as the offline fallback. Network-first means a new
-// release shows up on the next load instead of one load later (the old
-// stale-while-revalidate behaviour served the previous version first).
+// Fetch
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+  const request = event.request;
 
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;     // third-party icons, APIs: let the browser handle them
-  if (req.headers.has("range")) return;                // video wallpaper streaming needs real range responses
-  const isMedia = /\/wallpapers\//.test(url.pathname); // large images/videos: don't fill the cache with them
+  // Only cache GET requests
+  if (request.method !== "GET") return;
 
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200 && res.type === "basic" && !isMedia) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
+  // For page navigation:
+  // Try network first, fallback to cache.
+  if (request.mode === "navigate") {
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(request);
+          const copy = response.clone();
+
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy))
+          );
+          return response;
+        } catch {
+          const cached = await caches.match("./index.html");
+          return cached || Response.error();
         }
-        return res;
-      })
-      .catch(() =>
-        caches.match(req).then((cached) => {
-          if (cached) return cached;
-          if (req.mode === "navigate") return caches.match("index.html").then(r => r || Response.error());
-          return Response.error();
-        })
-      )
+      })()
+    );
+    return;
+  }
+
+  // For all other files:
+  // Cache first, then network.
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      const response = await fetch(request);
+      const copy = response.clone();
+      // Same fix as above — guarantee this write actually completes.
+      event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+      );
+      return response;
+    })()
   );
 });
