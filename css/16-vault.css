@@ -1,0 +1,20 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/16-vault.css
+ * Vault
+ * Old file  : index.html lines 2549–2561
+ * React     : `<Vault*/>`
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ── Vault ── */
+.vault-row { color: var(--gold) !important; margin-top: 4px; }
+.vault-row .row-name { font-weight: 600; }
+.vault-row svg { color: var(--gold); }
+.vault-row.locked-ind::after { content:"🔒"; margin-left:auto; font-size:11px; opacity:.7; }
+.vault-row.unlocked-ind::after { content:"🔓"; margin-left:auto; font-size:11px; opacity:.7; color: var(--green); }
+.v-modal-inp { width:100%; padding:9px 11px; background:var(--bg3); border:1px solid var(--border); color:var(--txt); border-radius:var(--r); font-size:13px; margin-bottom:10px; }
+.v-modal-inp:focus { outline:none; border-color:var(--gold); }
+.v-warn { background:var(--redbg); border:1px solid var(--red); color:var(--txt); padding:10px 12px; border-radius:var(--r); font-size:12px; line-height:1.5; margin-bottom:12px; }
+.v-link { color:var(--gold); cursor:pointer; font-size:12px; background:none; border:none; padding:0; text-decoration:underline; }
+.v-err { color:var(--red); font-size:12px; margin:-4px 0 8px; min-height:14px; }
+.v-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+

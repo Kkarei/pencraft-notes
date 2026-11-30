@@ -1,0 +1,46 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/12-responsive.css
+ * Responsive tweaks
+ * Old file  : index.html lines 2056–2094
+ * React     : Media queries (split per component later)
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════
+   RESPONSIVE TWEAKS
+═══════════════════════════════ */
+@media (max-width: 680px) {
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: min(88vw, 340px);
+    min-width: min(88vw, 340px);
+    height: 100%; z-index: 300;
+    transform: translateX(-100%);
+    transition: transform .26s cubic-bezier(.4,0,.2,1);
+    box-shadow: 6px 0 32px rgba(0,0,0,.5);
+  }
+  .sidebar.sb-open { transform: translateX(0); }
+  .btn-hamburger   { display: flex; }
+  .note-header     { padding-left: 10px; }
+  .editor-wrap     { padding: 24px 20px; }
+  .folders-section { max-height: 36vh; }
+  .note-meta-bar   { padding: 7px 12px; flex-wrap: wrap; }
+  .nmb-path        { flex-basis: 100%; }
+  .home-topbar     { padding: 0 12px; gap: 8px; }
+  .home-body       { padding: 14px 14px 90px; }
+  .home-quick      { min-width: 58px; padding: 8px 4px; gap: 5px; }
+  .home-notes.grid { grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 10px; }
+}
+@media (max-width: 480px) {
+  .home-brand-text { display: none; }
+  .home-topbar     { gap: 6px; }
+  .fab-wrap        { right: 16px; bottom: 20px; }
+  /* Header: hide non-essential buttons, keep Delete + Close always visible */
+  .hdr-hide-sm  { display: none !important; }
+  .note-header  { padding: 0 8px 0 10px; gap: 5px; }
+  .title-inp    { font-size: 15px; }
+}
+
+/* Scrim added to DOM via JS */
+/* FAB scrim defined in main FAB section above */
+

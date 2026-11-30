@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/11-welcome-mobile-nav.css
+ * Welcome search, hamburger, sidebar backdrop
+ * Old file  : index.html lines 2006–2055
+ * React     : `<HomeSearch/>`, `<Hamburger/>`
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ── Welcome screen search ── */
+.ws-field {
+  position: relative;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--r); overflow: hidden;
+  transition: border-color var(--ease);
+}
+.ws-field:focus-within { border-color: var(--goldd); }
+.ws-ico {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%); color: var(--txt3); pointer-events: none;
+}
+.ws-inp {
+  width: 100%; padding: 9px 12px 9px 32px;
+  background: none; border: none; outline: none;
+  color: var(--txt); font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+}
+.ws-inp::placeholder { color: var(--txt4); }
+.ws-results { display: flex; flex-direction: column; gap: 4px; }
+.ws-item {
+  padding: 9px 12px; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--r); cursor: pointer; transition: var(--ease);
+}
+.ws-item:hover { background: var(--goldbg); border-color: var(--goldd); }
+.ws-item-title { font-size: 13px; font-weight: 500; color: var(--txt); margin-bottom: 2px; }
+.ws-item-prev  { font-size: 11.5px; color: var(--txt3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ws-empty      { font-size: 12.5px; color: var(--txt3); text-align: center; padding: 10px 0; }
+
+/* ── Hamburger button (hidden on desktop) ── */
+.btn-hamburger {
+  display: none;
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: var(--r);
+  background: none; border: 1px solid transparent;
+  color: var(--txt2);
+  align-items: center; justify-content: center;
+  transition: var(--ease);
+}
+.btn-hamburger:hover { background: var(--bg3); border-color: var(--border); color: var(--txt); }
+
+/* ── Sidebar backdrop (mobile) ── */
+.sb-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(3px);
+  z-index: 299;
+}
+.sb-overlay.open { display: block; animation: fadein .2s ease; }
+

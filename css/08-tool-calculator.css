@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/08-tool-calculator.css
+ * Calculator panel
+ * Old file  : index.html lines 1647–1707
+ * React     : `<CalculatorPanel/>`
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ── Calculator Panel ── */
+.calc-panel {
+  position: fixed; z-index: 350;
+  width: 216px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  border-radius: var(--rl); box-shadow: var(--shadowl);
+  display: none; flex-direction: column; overflow: hidden;
+  user-select: none;
+}
+.calc-panel.calc-open { display: flex; animation: menuPop .15s ease; }
+.calc-hdr {
+  padding: 7px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.calc-title { font-size: 11px; font-weight: 600; color: var(--txt2); letter-spacing: .08em; text-transform: uppercase; }
+.calc-x {
+  background: none; border: none; color: var(--txt3);
+  font-size: 18px; line-height: 1; padding: 0 2px;
+  cursor: pointer; transition: var(--ease);
+}
+.calc-x:hover { color: var(--txt); }
+.calc-disp {
+  padding: 6px 12px 9px;
+  background: var(--bg3); border-bottom: 1px solid var(--border);
+  text-align: right; min-height: 64px;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;
+}
+.calc-expr { font-size: 11px; color: var(--txt3); min-height: 15px; word-break: break-all; line-height: 1.4; }
+.calc-val  { font-size: 26px; font-weight: 600; color: var(--txt); word-break: break-all; line-height: 1.15; }
+.calc-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border); border-bottom: 1px solid var(--border);
+}
+.calc-grid button {
+  background: var(--bg4); border: none;
+  color: var(--txt); font-size: 14.5px; font-weight: 400;
+  font-family: 'DM Sans', sans-serif;
+  padding: 11px 0; cursor: pointer;
+  transition: background var(--ease);
+}
+.calc-grid button:hover  { background: var(--bg5); }
+.calc-grid button:active { background: var(--border2); }
+.ck-fn  { color: var(--txt2) !important; font-size: 13px !important; }
+.ck-op  { color: var(--goldb) !important; font-weight: 600 !important; background: var(--goldbg) !important; }
+.ck-op:hover  { background: var(--goldbg2) !important; }
+.ck-eq  { background: var(--gold) !important; color: var(--bg) !important; font-weight: 700 !important; font-size: 16px !important; }
+.ck-eq:hover  { background: var(--goldb) !important; }
+.ck-zero { grid-column: span 2; }
+.calc-ins { padding: 7px; display: flex; gap: 5px; }
+.ci-btn {
+  flex: 1; padding: 7px 4px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--r); color: var(--txt2);
+  font-size: 11px; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: var(--ease); text-align: center; line-height: 1.35;
+}
+.ci-btn:hover { background: var(--bg5); color: var(--txt); border-color: var(--txt3); }
+.ci-res       { border-color: var(--goldd); color: var(--gold); }
+.ci-res:hover { background: var(--goldbg2) !important; color: var(--goldb) !important; border-color: var(--gold) !important; }
+

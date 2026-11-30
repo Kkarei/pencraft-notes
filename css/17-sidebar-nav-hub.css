@@ -1,0 +1,83 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/17-sidebar-nav-hub.css
+ * Sidebar redesign / navigation hub
+ * Old file  : index.html lines 2562–2637
+ * React     : `<SidebarNavHub/>`
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   SIDEBAR REDESIGN — Workspace & Tools Navigation Hub
+   The Home desktop now owns Notes/Folders browsing, so the legacy
+   library UI below (search box, folder tree, sort, multi-select bar,
+   notes list, module/import-export footer) is retained in the DOM
+   but hidden — several core functions (getFilteredNotes, the
+   renderFolderTree → renderHome chain, the Vault patches) read these
+   elements directly and are not null-safe, so removing them would
+   break note rendering, search and Vault. Only their visibility
+   changes; the new `.sb-nav` hub below is the visible sidebar UI.
+═══════════════════════════════════════════════════════════════ */
+#btnSbSearch,
+.sb-search,
+#foldersSection,
+.sb-sort,
+#selBar,
+#notesList,
+.sb-foot {
+  display: none !important;
+}
+
+.sb-nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 10px 16px;
+}
+.sb-nav::-webkit-scrollbar { width: 5px; }
+.sb-nav::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+.sb-nav-group { margin-bottom: 2px; }
+.sb-nav-heading {
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--txt4); padding: 16px 8px 6px;
+}
+.sb-nav-group:first-child .sb-nav-heading { padding-top: 4px; }
+
+.sb-nav-item {
+  display: flex; align-items: center; gap: 11px;
+  width: 100%; min-height: 42px;
+  padding: 9px 10px; margin-bottom: 2px;
+  background: none; border: 1px solid transparent; border-radius: var(--r);
+  color: var(--txt2); font-size: 13px; font-family: inherit;
+  text-align: left; cursor: pointer; user-select: none;
+  transition: background var(--ease), color var(--ease), border-color var(--ease);
+}
+.sb-nav-item:hover { background: var(--bg3); color: var(--txt); }
+.sb-nav-item:active { background: var(--bg4); }
+.sb-nav-item:focus-visible { outline: 2px solid var(--goldd); outline-offset: 1px; }
+.sb-nav-item.active {
+  background: var(--goldbg2); color: var(--goldb); border-color: var(--goldd); font-weight: 600;
+}
+.sb-nav-ico { flex-shrink: 0; display: flex; align-items: center; justify-content: center; opacity: .85; }
+.sb-nav-item.active .sb-nav-ico, .sb-nav-item:hover .sb-nav-ico { opacity: 1; }
+.sb-nav-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-nav-count {
+  font-size: 10.5px; color: var(--txt3); background: var(--bg3); border-radius: 10px;
+  padding: 1px 7px; min-width: 18px; text-align: center; flex-shrink: 0;
+}
+.sb-nav-item.active .sb-nav-count { background: var(--goldbg); color: var(--goldb); }
+.sb-nav-item .sb-nav-count:empty { display: none; }
+
+.sb-nav-sep { height: 1px; background: var(--border); margin: 10px 6px; }
+
+.sb-nav-main { font-size: 13.5px; }
+.sb-nav-main .sb-nav-ico svg { width: 16px; height: 16px; }
+
+@media (max-width: 680px) {
+  .sb-nav-item { min-height: 46px; font-size: 13.5px; }
+}
+
+/* Favorite star badge shown on note cards/rows in the Home desktop */
+.hnc-fav-badge, .hr-fav-badge {
+  color: var(--gold); display: inline-flex; margin-right: 4px; vertical-align: -1px;
+}
+

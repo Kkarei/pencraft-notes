@@ -1,0 +1,111 @@
+/* ═══════════════════════════════════════════════════════════════════════════════════════════
+ * css/07-modals-toast.css
+ * Modals + toast
+ * Old file  : index.html lines 1543–1646
+ * React     : `<Modal/>`, `<ToastProvider/>`
+ * NOTE      : load order is semantic (cascade). Keep files in numeric order.
+ * ═══════════════════════════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════
+   MODALS
+═══════════════════════════════ */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(5px);
+  display: none; align-items: center; justify-content: center;
+  z-index: 400;
+}
+.overlay.open { display: flex; animation: fadein .18s ease; }
+@keyframes fadein { from{opacity:0} to{opacity:1} }
+
+.modal {
+  background: var(--bg4); border: 1px solid var(--border2);
+  border-radius: var(--rl); box-shadow: var(--shadowl);
+  padding: 22px 24px; width: 420px;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  animation: slidein .18s ease;
+}
+@keyframes slidein {
+  from { opacity:0; transform:translateY(10px) scale(.97); }
+  to   { opacity:1; transform:none; }
+}
+.modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px; font-weight: 600; color: var(--txt);
+  margin-bottom: 7px;
+}
+.modal-desc { font-size: 13.5px; color: var(--txt2); line-height: 1.5; margin-bottom: 18px; }
+.modal-foot { display: flex; gap: 8px; justify-content: flex-end; }
+
+.btn-sec {
+  padding: 8px 15px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  border-radius: var(--r); color: var(--txt2);
+  font-size: 13px; transition: var(--ease);
+}
+.btn-sec:hover { background: var(--bg5); color: var(--txt); }
+
+.btn-dng {
+  padding: 8px 15px;
+  background: var(--redbg); border: 1px solid var(--red);
+  border-radius: var(--r); color: var(--red);
+  font-size: 13px; transition: var(--ease);
+}
+.btn-dng:hover { background: var(--red); color: #fff; }
+
+.btn-prim {
+  padding: 8px 15px;
+  background: var(--goldbg2); border: 1px solid var(--goldd);
+  border-radius: var(--r); color: var(--goldb);
+  font-size: 13px; transition: var(--ease);
+}
+.btn-prim:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed var(--border2); border-radius: var(--rl);
+  padding: 30px 20px; text-align: center; cursor: pointer;
+  margin-bottom: 14px; transition: var(--ease);
+}
+.drop-zone:hover, .drop-zone.over { border-color: var(--goldd); background: var(--goldbg); }
+.drop-ico { color: var(--txt3); margin-bottom: 8px; }
+.drop-zone p { font-size: 13.5px; color: var(--txt2); margin-bottom: 3px; }
+.drop-zone small { font-size: 11.5px; color: var(--txt3); }
+
+/* Format chooser */
+.fmt-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-bottom: 16px;
+}
+.fmt-opt {
+  padding: 12px 10px; border-radius: var(--r);
+  border: 1px solid var(--border2); background: var(--bg3);
+  cursor: pointer; text-align: center; transition: var(--ease);
+}
+.fmt-opt:hover { border-color: var(--goldd); background: var(--goldbg); }
+.fmt-opt.sel   { border-color: var(--gold); background: var(--goldbg2); }
+.fmt-opt .ext  { font-size: 15px; font-weight: 700; color: var(--gold); display: block; margin-bottom: 2px; }
+.fmt-opt .lbl  { font-size: 11.5px; color: var(--txt3); }
+
+/* ═══════════════════════════════
+   TOAST
+═══════════════════════════════ */
+.toasts {
+  position: fixed; bottom: 22px; right: 22px;
+  z-index: 600; display: flex; flex-direction: column; gap: 7px;
+}
+.toast {
+  padding: 9px 14px; border-radius: var(--r);
+  background: var(--bg4); border: 1px solid var(--border2);
+  box-shadow: var(--shadow); font-size: 13px; color: var(--txt);
+  display: flex; align-items: center; gap: 8px;
+  animation: tin .2s ease, tout .3s ease 2.7s forwards;
+  max-width: 300px;
+}
+.toast.ok  { border-color: #3a7d52; color: var(--green); }
+.toast.err { border-color: var(--red); color: #e05a4e; }
+@keyframes tin  { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes tout { to{opacity:0;transform:translateY(6px)} }
+
