@@ -1,0 +1,21 @@
+{
+  "name": "pencraft-notes",
+  "private": true,
+  "description": "Offline-first notes PWA (vanilla JS, no build step). package.json exists only for dev tooling.",
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:ci": "node tests/run.js --workers=3 --json=tests/report.json",
+    "bench": "node tests/perf/bench.js 500 2000 5000",
+    "lint": "node tools/check-manifest.js && node tools/check-load-order.js && node tools/check-dom-ids.js",
+    "typecheck:info": "tsc -p tools/tsconfig.check.json",
+    "docs": "node tools/gen-module-map.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.11.0",
+    "acorn-walk": "^8.3.0",
+    "jszip": "^3.10.1",
+    "marked": "^9.1.6",
+    "playwright": "^1.50.0",
+    "typescript": "^5.5.0"
+  }
+}

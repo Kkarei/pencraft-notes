@@ -1,11 +1,23 @@
-const CACHE_NAME = "pencraft";
+/* Pencraft service worker
+   - The file list comes from js/manifest.js (single source of truth, shared with js/boot.js).
+   - The cache name includes the manifest version: bump `version` there on every deploy.
+     Because JS now lives in separate files served cache-first, an unchanged cache name would
+     keep serving stale code forever. A new version installs a fresh cache and deletes the old. */
+importScripts("./js/manifest.js");
+
+const M = self.PENCRAFT_MANIFEST;
+const CACHE_NAME = "pencraft-" + M.version;
 
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./js/manifest.js",
+  "./js/boot.js",
+  ...M.css.map((f) => "./" + f),
+  ...M.js.map((f) => "./" + f)
 ];
 
 // Install
