@@ -20,7 +20,7 @@ js/sync-drive/        Google Drive snapshot backup
 js/device-session/    Log Out & Clear Device
 docs/MODULE-MAP.md    generated: every file’s functions, state, DOM ids, wraps, cross-file uses
 tools/                static checks + generators (manifest, load order, DOM ids, module map, tsc config)
-tests/                Playwright suite (184 tests), fake Supabase/Drive backends, benchmark — see tests/README.md
+tests/                Playwright suite (189 tests), fake Supabase/Drive backends, benchmark — see tests/README.md
 docs/QA-REPORT.md     what testing found, what was fixed, performance before/after, open issues
 ```
 

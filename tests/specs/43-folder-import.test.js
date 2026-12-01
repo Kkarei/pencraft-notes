@@ -8,6 +8,14 @@ const tree = (d) => d.eval(() => ({
 }));
 
 suite('Folder import', (test) => {
+  test('a zip chosen in the real import dialog (file input) keeps its folders', async ({ device }) => {
+    const d = await device(); const buf = Buffer.from(await zipBuf(z => { z.file('Main Notes/Work/Projects/plan.md', '# Plan'); z.file('Main Notes/Personal/daily.md', 'd'); z.file('Main Notes/readme.md', 'r'); }));
+    await d.eval(() => document.getElementById('impModal').classList.add('open'));
+    await d.page.setInputFiles('#fileInp', { name: 'Main Notes.zip', mimeType: 'application/zip', buffer: buf }); await d.wait(700);
+    const t = await tree(d);
+    assert.deepEqual(t.notes, [['daily', 'Personal'], ['Plan', 'Projects'], ['readme', 'Main Notes']]);
+    assert.deepEqual(t.folders.map(f => f.n).sort(), ['Main Notes', 'Personal', 'Projects', 'Work']);
+  });
   test('zip of a folder tree recreates nested folders and files notes in the right one', async ({ device }) => {
     const d = await device();
     await importZip(d, await zipBuf(z => { z.file('Main/Alpha/one.md', '# One\n\nx'); z.file('Main/Alpha/Deep/two.md', 'two'); z.file('Main/Beta/three.md', '# Three'); z.file('Main/root.md', 'root note'); }));

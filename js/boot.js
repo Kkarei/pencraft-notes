@@ -21,6 +21,10 @@
     version: M.version, files: [], failed: null, readyMs: null, fetchMs: null, hydrateMs: null, runMs: null, t0: performance.now()
   };
 
+  var vEl = document.getElementById('appVersion');
+  if (vEl) vEl.textContent = 'App version ' + M.version;   // lets you confirm which build is actually running
+  console.info('Pencraft version', M.version);
+
   var lastError = null;
   window.addEventListener('error', function (e) { lastError = e; });
 

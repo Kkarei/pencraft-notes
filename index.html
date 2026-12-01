@@ -1077,6 +1077,7 @@
     <button class="btn-sec" id="btnPickFolder" style="margin-top:10px;width:100%">Import a folder…</button>
     <input type="file" id="folderInp" webkitdirectory multiple style="display:none">
     <div class="modal-foot">
+      <span id="appVersion" style="margin-right:auto;align-self:center;font-size:11px;opacity:.55"></span>
       <button class="btn-sec" id="cancelImp">Cancel</button>
     </div>
   </div>
@@ -1522,12 +1523,28 @@
 
 <script>
 	if ("serviceWorker" in navigator) {
+	  const hadController = !!navigator.serviceWorker.controller;
+	  let reloading = false;
+	  /* A new service worker took over, so the files this page loaded are stale: save, then reload once.
+	     (Without this, a deploy only showed up after the old worker happened to be replaced.) */
+	  navigator.serviceWorker.addEventListener("controllerchange", () => {
+		if (!hadController || reloading) return;          // first install: nothing is stale
+		reloading = true;
+		try { if (typeof dirty !== "undefined" && dirty && typeof commitSave === "function") commitSave(); } catch (e) {}
+		location.reload();
+	  });
 	  window.addEventListener("load", () => {
-		navigator.serviceWorker.register("./sw.js")
-		  .then(() => { console.log("Service Worker Registered"); })
+		// updateViaCache:"none" → sw.js *and* js/manifest.js (imported by it) are always revalidated
+		navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+		  .then((reg) => {
+			console.log("Service Worker Registered");
+			const check = () => reg.update().catch(() => {});
+			document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+			setInterval(check, 60 * 60 * 1000);
+		  })
 		  .catch((err) => { console.error("Service Worker Failed", err); });
-  });
-}
+	  });
+	}
 </script>
 </body>
 </html>

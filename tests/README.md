@@ -23,12 +23,12 @@ Set `PW_CHROMIUM=/path/to/chrome` to use an existing Chromium. Needs Node 18+.
 - App code is global script, so tests call app functions directly (`createFolder()`, `syncNow()` …) for
   data-layer assertions and use real clicks/typing for UI flows.
 
-## Coverage (184 tests)
+## Coverage (189 tests)
 Boot · Notes (CRUD, trash/archive/favorites, search, sort, autosave, migration, XSS) · Folders (tree, move/reorder
 cycles, cascade delete, persistence) · Storage (IDB, shadow copy, snapshots, recovery, durability, 3000-note load) ·
 Vault (setup, unlock limiter, recovery, privacy across every list/export/sync path) · Sync (push/pull/conflict/
 delete/vault exclusion/multi-device/failure/offline/account switch) · Drive (backup/restore/failure/corrupt) ·
-Device session (logout) · Import/Export (md/txt/zip/doc/print, round-trip, sanitising) · Folder import (nested zips, folder picker, dropped folders, hidden files, reuse, vault safety, 600-note tree) · Tasks · MAPs · Money
+Device session (logout) · Import/Export (md/txt/zip/doc/print, round-trip, sanitising) · Service worker (offline boot, deploy propagation, self-update) · Folder import (nested zips, folder picker, dropped folders, hidden files, reuse, vault safety, 600-note tree) · Tasks · MAPs · Money
 Manager · UI (selection, home, editor formatting, auto-lists, tables, calculator, themes, panels, shortcuts) ·
 Regressions.
 

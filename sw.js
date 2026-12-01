@@ -25,7 +25,9 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(FILES_TO_CACHE);
+      // cache:'reload' bypasses the browser's HTTP cache. A host that sends max-age (e.g. GitHub Pages: 10 min)
+      // would otherwise hand the *previous* deploy's files to the new service worker, so updates never arrived.
+      return Promise.all(FILES_TO_CACHE.map((url) => cache.add(new Request(url, { cache: "reload" }))));
     })
   );
 });
@@ -59,7 +61,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       (async () => {
         try {
-          const response = await fetch(request);
+          const response = await fetch(request, { cache: "no-cache" });   // always revalidate the page itself
           const copy = response.clone();
 
           event.waitUntil(

@@ -1,8 +1,8 @@
 # QA report — tests, defects, performance
 
-**Method:** 184 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
+**Method:** 189 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
 (TypeScript `checkJs`, load-order / DOM-id / manifest lints), a CPU-profiled benchmark at 500 / 2 000 / 5 000 notes,
-and an original-vs-new behavioural diff. Result: **184 / 184 passing**; original-vs-new UI parity: identical on all
+and an original-vs-new behavioural diff. Result: **189 / 189 passing**; original-vs-new UI parity: identical on all
 20 compared steps.
 
 ## Defects found and fixed
@@ -74,3 +74,15 @@ path. `importTree()` now rebuilds the directory hierarchy (any depth) for **zips
 “Import a folder…” button**, and a **folder dropped onto the import dialog**. Hidden/system entries and non-Markdown files
 are skipped (and counted in the toast); existing folders with the same name under the same parent are reused (case-insensitive),
 Vault folders are never merged into; imports land inside the folder you are viewing. 15 tests cover it.
+
+## Addendum — updates never reached the browser (found while debugging "folder import still flattens")
+The folder-import code was correct (verified with zips made by Info-ZIP, with/without directory entries, Windows
+backslash paths, Unicode names — through the real import dialog), but **users kept running the old code**. With a host
+that sends `Cache-Control: max-age=600` (GitHub Pages) the service worker precached the *previous* deploy's files from the
+HTTP cache, so even repeated reloads never picked up a new version. Fixed:
+- precache and page loads bypass the HTTP cache (`cache:'reload'` / `'no-cache'`);
+- registration uses `updateViaCache:'none'` (so `js/manifest.js`, imported by `sw.js`, is always revalidated);
+- a page controlled by an older worker saves and reloads itself once the new worker takes over; update checks also run on
+  focus and hourly;
+- the running build is shown in the import dialog ("App version …") and logged to the console.
+Four tests simulate a 10-minute-cache host: offline boot from the precache, deploy propagation, self-reload, version label.
