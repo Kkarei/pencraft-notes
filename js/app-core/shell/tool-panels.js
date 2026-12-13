@@ -14,7 +14,7 @@
  * ═══════════════════════════════════════════════════════════════════════════════════════════ */
 /* ── begin original source (index.html L10601–L10738) ── */
 /* ── Backup & Sync panel ──
-   "Backup Now" / "Restore Backup" reuse the existing export-as-zip and
+   "Export" / "Import" reuse the existing export-as-zip and
    import flows, so the actual backup logic lives in exactly one place. */
 function openBackupPanel() {
   $('backupPanel').classList.add('panel-open');

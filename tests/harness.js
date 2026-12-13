@@ -68,10 +68,24 @@ window.supabase = { createClient() {
   };
 } };`;
 const GOOGLE_STUB = `
-window.google = { accounts: { oauth2: { initTokenClient(cfg) { const c = { callback: cfg.callback, requestAccessToken() { window.__tokenRequests = (window.__tokenRequests || 0) + 1; setTimeout(() => c.callback({ access_token: 'fake-token', expires_in: 3600 }), 10); } }; return c; }, revoke(t, cb) { cb && cb(); } } } };`;
+window.google = { accounts: { oauth2: {
+  initTokenClient(cfg) {
+    const c = { callback: cfg.callback, requestAccessToken(opts) {
+      window.__tokenRequests = (window.__tokenRequests || 0) + 1; (window.__tokenOpts = window.__tokenOpts || []).push(opts || {});
+      const mode = window.__gisMode || 'ok';   // ok | access_denied | popup_closed | popup_failed_to_open | hang
+      setTimeout(() => {
+        if (mode === 'ok') c.callback({ access_token: window.__gisToken || 'fake-token', expires_in: window.__gisExpires || 3600 });
+        else if (mode === 'access_denied') c.callback({ error: 'access_denied' });
+        else if (mode === 'hang') { /* never answers */ }
+        else cfg.error_callback && cfg.error_callback({ type: mode });
+      }, 10);
+    } };
+    return c;
+  },
+  revoke(t, cb) { window.__revoked = t; cb && cb(); } } } };`;
 
 /* ── Fake Google Drive (appDataFolder single file) ── */
-class FakeDrive { constructor() { this.file = null; this.requests = []; } }
+class FakeDrive { constructor() { this.file = null; this.requests = []; this.validToken = 'fake-token'; this.uploads = 0; } }
 
 /* read a file from an installed npm package without relying on its "exports" map */
 function vendor(pkg, file) {
@@ -148,9 +162,11 @@ class Harness {
   async _drive(route, drive) {
     const req = route.request(), u = req.url(), m = req.method();
     drive.requests.push(m + ' ' + u.replace(/\?.*/, ''));
+    if (/googleapis\.com\/(drive|upload)/.test(u) && (req.headers().authorization || '') !== 'Bearer ' + drive.validToken)
+      return route.fulfill({ status: 401, json: { error: { code: 401, message: 'Invalid Credentials' } } });
     if (m === 'GET' && /\/drive\/v3\/files\?/.test(u)) return route.fulfill({ json: { files: drive.file ? [{ id: 'f1', name: 'pencraft-backup.json' }] : [] } });
     if (m === 'GET' && /\/files\/f1\?alt=media/.test(u)) return route.fulfill({ contentType: 'application/json', body: drive.file });
-    if ((m === 'POST' || m === 'PATCH') && /upload\/drive\/v3\/files/.test(u)) { const b = req.postData() || ''; const m = b.match(/Content-Type: application\/json\r\n\r\n([\s\S]*?)\r\n--pencraft\d+--/); drive.file = m ? m[1] : b; drive.raw = b; return route.fulfill({ json: { id: 'f1' } }); }
+    if ((m === 'POST' || m === 'PATCH') && /upload\/drive\/v3\/files/.test(u)) { const b = req.postData() || ''; const m = b.match(/Content-Type: application\/json\r\n\r\n([\s\S]*?)\r\n--pencraft\d+--/); drive.file = m ? m[1] : b; drive.raw = b; drive.uploads++; return route.fulfill({ json: { id: 'f1' } }); }
     if (/userinfo|about/.test(u)) return route.fulfill({ json: { email: 'drive@example.com', user: { emailAddress: 'drive@example.com' } } });
     return route.fulfill({ status: 404, body: 'unhandled ' + u });
   }

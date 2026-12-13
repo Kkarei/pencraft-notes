@@ -1,8 +1,8 @@
 # QA report — tests, defects, performance
 
-**Method:** 189 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
+**Method:** 219 automated tests (Playwright, headless Chromium) over every area of the app, static analysis
 (TypeScript `checkJs`, load-order / DOM-id / manifest lints), a CPU-profiled benchmark at 500 / 2 000 / 5 000 notes,
-and an original-vs-new behavioural diff. Result: **189 / 189 passing**; original-vs-new UI parity: identical on all
+and an original-vs-new behavioural diff. Result: **219 / 219 passing**; original-vs-new UI parity: identical on all
 20 compared steps.
 
 ## Defects found and fixed
@@ -86,3 +86,19 @@ HTTP cache, so even repeated reloads never picked up a new version. Fixed:
   focus and hourly;
 - the running build is shown in the import dialog ("App version …") and logged to the console.
 Four tests simulate a 10-minute-cache host: offline boot from the precache, deploy propagation, self-reload, version label.
+
+## Addendum — Backup & Sync labels and Google Drive
+- **Labels:** the local cards are now **Export** (zip of Markdown to your device) and **Import** (files, zip or folder).
+  The Drive card uses **Back up to Drive** / **Restore from Drive** so the two can't be confused.
+- **Drive sign-in:** a closed or blocked Google popup used to leave the card on "Connecting…" forever (and a failed *first*
+  connect crashed the card). Errors now surface with a fix-it message; simultaneous requests share one popup; renewal
+  hints the known account and skips the chooser; a 401 renews the token and retries once.
+- **Two devices no longer overwrite each other:** if another device wrote to Drive since this one last did, its changes are
+  merged (newest edit wins) before upload. A network/permission failure while reading the remote file aborts instead of
+  overwriting it; only a *corrupt* file is replaced.
+- **Backups no longer carry per-device sync bookkeeping** (`lastSyncedAt`) and tolerate malformed snapshots.
+- **Automatic backup** after a quiet interval, only while Google access is valid (never opens a popup); toggle persisted.
+- Setup guide for the Google Client ID: `docs/GOOGLE-DRIVE-SETUP.md`. **Still required from you:** a Client ID in
+  `js/config.js` — until then the card says "Not set up yet".
+- Limits kept (documented): Google tokens last 1 hour and can't be renewed silently without a server; deletions don't
+  travel through Drive; real Google/Drive was not exercised (the tests use a fake Google and Drive).

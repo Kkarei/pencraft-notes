@@ -326,11 +326,17 @@ let idbStorage; const idbStorageReady = (async function(){
     });
   }
 
+  const DATA_KEYS = new Set(['pencraft_v2', 'pencraft_folders_v1', 'pencraft_tasks_v1', 'pencraft_maps_v1', 'pencraft_mm_v1']);
+  let dataVersion = 0;
+
   return {
     /* Public API — identical surface to before, nothing downstream needs to change */
     getItem(k)      { return cache.has(k) ? cache.get(k) : null; },
-    setItem(k, v)   { const s = String(v); cache.set(k, s); queueWrite(k, s); },
-    removeItem(k)   { cache.delete(k); queueDelete(k); },
+    setItem(k, v)   { const s = String(v); cache.set(k, s); if (DATA_KEYS.has(k)) dataVersion++; queueWrite(k, s); },
+    removeItem(k)   { cache.delete(k); if (DATA_KEYS.has(k)) dataVersion++; queueDelete(k); },
+    /* Bumps whenever notes/folders/tasks/MAPs/trackers are written — lets Drive auto-backup notice changes
+       without wrapping persist() once more. */
+    get dataVersion() { return dataVersion; },
     get length()    { return cache.size; },
     key(i)          { return Array.from(cache.keys())[i] ?? null; },
     clear()         {
